@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU | เว็บไซต์แนะนำสินค้าไอที</title>
+<style>
+:root { --rgb: 12, 36, 97; }
+* { box-sizing: border-box; margin: 0; }
+.layout { display: grid; grid-template-columns: 330px 1fr; gap: 28px; align-items: start; padding: 12px 0 34px; }
+.side { position: sticky; top: 92px; }
+.pic { padding: 22px; }
+.pic img { display: block; width: 100%; height: auto; max-height: 330px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(var(--rgb), .45)) drop-shadow(0 6px 10px rgba(12, 36, 97, .16)); }
+.info { display: grid; gap: 22px; }
+.panel { padding: 24px 28px; }
+.panel h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; padding-left: 12px; border-left: 4px solid rgb(var(--rgb)); }
+.panel p { font-size: .95rem; font-weight: 400; line-height: 1.85; color: var(--ink); }
+.panel p + p { margin-top: 10px; }
+.panel b { font-weight: 500; color: var(--navy); }
+.cap { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin-top: 4px; }
+.cap th { text-align: left; font-size: .8rem; font-weight: 400; color: var(--muted); opacity: .8; padding: 0 14px 2px; }
+.cap td { padding: 10px 14px; font-size: .93rem; font-weight: 400; background: rgba(var(--rgb), .07); transition: background .25s ease, box-shadow .25s ease; }
+.cap td:first-child { width: 120px; font-weight: 500; font-size: 1.05rem; color: rgb(var(--rgb)); border-radius: 12px 0 0 12px; }
+.cap td:last-child { border-radius: 0 12px 12px 0; }
+.cap tr:hover td { background: rgba(var(--rgb), .16); }
+.ddr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+.ddr-card { padding: 18px 18px 16px; border-radius: 18px; border: 1.5px solid rgba(var(--rgb), 0.42); background: #fff; box-shadow: var(--sh-sm); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.ddr-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.ddr-card h3 { font-size: 1.25rem; font-weight: 600; color: rgb(var(--rgb)); margin-bottom: 8px; }
+.ddr-card ul { padding-left: 18px; }
+.ddr-card li { font-size: .88rem; font-weight: 400; line-height: 1.7; color: var(--ink); }
+.note { padding: 14px 20px; border-radius: 16px; font-size: .88rem; font-weight: 400; line-height: 1.7; color: var(--warn); background: rgba(234, 88, 12,.10); border: 1.5px dashed rgba(255, 170, 80, 0.42); }
+.duty { list-style: none; padding: 0; display: grid; gap: 8px; }
+.duty li { position: relative; padding: 10px 16px 10px 42px; border-radius: 12px; font-size: .93rem; font-weight: 400; line-height: 1.6; color: var(--ink); background: rgba(var(--rgb), .07); transition: background .25s ease; }
+.duty li:hover { background: rgba(var(--rgb), .16); }
+.duty li::before { content: ""; position: absolute; left: 17px; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translateY(-50%); background: rgb(var(--rgb)); box-shadow: none; }
+.sub-title { margin: 20px 0 6px; font-size: 1.05rem; font-weight: 500; color: var(--navy); }
+.ddr.two { grid-template-columns: repeat(2, 1fr); }
+.ddr-card.amd { --rgb: 225, 70, 30; }
+.prod .desc { font-size: .86rem; font-weight: 400; line-height: 1.65; color: var(--ink); padding: 2px 4px 0; }
+.cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 14px 0 70px; }
+.scard { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 350px; padding: 26px 22px 22px; color: inherit; text-decoration: none; outline: none; background: #fff; box-shadow: var(--sh-sm); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.scard::before { background: rgb(var(--rgb)); }
+.scard:hover, .scard:focus-visible { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.scard:active { transform: scale(.98); transition-duration: .12s; }
+.num { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 600; color: #fff; background: rgb(var(--rgb)); box-shadow: none; }
+.sicon { width: 78px; height: 78px; border-radius: 22px; display: grid; place-items: center; border: 1.5px solid rgba(var(--rgb), 0.45); background: rgba(var(--rgb), .1); box-shadow: none; }
+.sicon svg { width: 56%; height: 56%; fill: none; stroke: rgb(var(--rgb)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(var(--rgb), .9)); }
+.scard h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+.scard h3 small { display: block; margin-top: 2px; font-size: .82rem; font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 400; border: 1.5px solid rgba(var(--rgb), 0.48); background: rgba(var(--rgb), .1); }
+.scard p { font-size: .9rem; font-weight: 400; line-height: 1.75; color: var(--ink); }
+.go { margin-top: auto; font-size: .86rem; font-weight: 400; color: rgb(var(--rgb)); }
+.summary { padding: 18px 26px; font-size: .95rem; font-weight: 400; line-height: 1.8; color: var(--ink); }
+.summary b { font-weight: 500; color: var(--navy); }
+.products { padding: 6px 0 72px; }
+.products-head { text-align: center; margin-bottom: 24px; }
+.products-head h2 { font-size: 1.8rem; font-weight: 600; }
+.products-head p { margin-top: 4px; font-weight: 400; color: var(--muted); }
+.prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.prod { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 20px; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.prod:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.badge { align-self: flex-start; font-size: .82rem; font-weight: 500; color: #07264f; padding: 5px 14px 6px; border-radius: 12px; background: #8fd4ff; box-shadow: none; }
+.prod h3 { font-size: 1rem; font-weight: 600; line-height: 1.55; }
+.specs { list-style: none; padding: 0; display: grid; gap: 7px; }
+.specs li { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; font-weight: 400; padding: 6px 12px; border-radius: 10px; background: var(--soft); }
+.specs b { font-weight: 400; color: var(--navy); }
+.price { margin-top: auto; padding-top: 8px; text-align: right; font-size: 1.65rem; font-weight: 600; color: var(--ink); }
+.price small { font-size: .78rem; font-weight: 400; color: var(--muted); margin-right: 8px; }
+.prod-note { margin-top: 24px; text-align: center; font-size: .8rem; font-weight: 400; color: var(--muted); }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .25s ease, transform .25s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.ripple { position: fixed; z-index: 15; pointer-events: none; border-radius: 50%; border: 3px solid var(--line); transform: translate(-50%, -50%) scale(0); animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+@media (max-width: 860px) {
+.layout { grid-template-columns: 1fr; }
+.side { position: static; width: min(300px, 100%); margin: 0 auto; }
+.ddr, .ddr.two, .prod-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+.panel { padding: 20px 18px; }
+.cap td:first-child { width: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.pic, .prod-wrap, .sicon { animation: none; }
+.cwrap { animation: none; }
+.reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 1000px) {
+.cards4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+.cards4 { grid-template-columns: 1fr; }
+.scard { min-height: 320px; }
+}
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tags span { padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 400; border: 1.5px solid rgba(var(--rgb), 0.48); background: rgba(var(--rgb), .1); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill { font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; padding: 9px 16px 11px; border-radius: 14px; color: var(--ink); background: var(--soft); border: 1.5px solid rgba(var(--rgb), 0.42); box-shadow: none; transition: transform .1s, box-shadow .1s, background .3s, color .3s; }
+.pill:hover { background: rgba(var(--rgb), .2); }
+.pill.on { color: #1b2155; background: #fff; border-color: #fff; box-shadow: none; }
+.pill:active { transform: translateY(3px); box-shadow: none; }
+.pill:focus-visible, .dchip:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+.info-card { margin-top: 14px; padding: 14px 18px; border-radius: 16px; background: rgba(var(--rgb), .1); border: 1.5px dashed rgba(var(--rgb), 0.36); animation: popIn .5s cubic-bezier(.3,1.2,.5,1); }
+@keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.info-card h3 { font-size: 1.08rem; font-weight: 600; }
+.info-card p { margin-top: 6px; font-size: .9rem; font-weight: 400; line-height: 1.8; color: var(--ink); }
+.mbar { height: 12px; border-radius: 10px; background: var(--soft); overflow: hidden; box-shadow: none; }
+.mbar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(var(--tc, var(--rgb)), .6), rgb(var(--tc, var(--rgb)))); box-shadow: none; transition: width .25s cubic-bezier(.3,1.2,.5,1); }
+.rh { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; align-items: center; padding: 28px 32px; }
+.rh h2 { font-size: 1.25rem; }
+.rh p { margin-top: 8px; }
+.rh-pic { position: relative; display: grid; place-items: center; min-height: 200px; }
+.rh-pic::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(var(--rgb), 0.15), transparent 66%); pointer-events: none; }
+.rh-pic img { position: relative; width: min(100%, 360px); height: auto; display: block; filter: drop-shadow(0 0 16px rgba(var(--rgb), .5)) drop-shadow(0 6px 10px rgba(12, 36, 97, .16)); }
+.adv { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; padding: 26px 30px; }
+.adv h3.q { font-size: .95rem; font-weight: 400; color: rgb(var(--rgb)); margin-bottom: 10px; }
+.stick-wrap { position: relative; display: grid; place-items: center; }
+.stick-wrap::before { content: ""; position: absolute; width: 85%; aspect-ratio: 2.4; border-radius: 50%; background: radial-gradient(circle, rgba(var(--rgb), 0.12), transparent 68%); pointer-events: none; }
+.stick-svg { position: relative; width: 100%; max-width: 460px; height: auto; overflow: visible; filter: drop-shadow(0 6px 10px rgba(12, 36, 97, .16)); }
+.chipx { fill: #1b2155; stroke: rgba(22, 163, 74,.35); stroke-width: 2; transition: fill .25s, filter .25s; }
+.chipx.on { fill: #16a34a; stroke: #d6ffe6; filter: none; }
+.ladder4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.lad { text-align: center; padding: 10px 0; border-radius: 14px; font-weight: 500; border: 1.5px solid rgba(var(--rgb), 0.30); background: rgba(var(--rgb), .06); transition: transform .25s cubic-bezier(.3,1.5,.5,1), background .3s, color .3s, box-shadow .4s; }
+.lad.on { color: #1b2155; background: #fff; transform: translateY(-3px); box-shadow: none; }
+.reco-big { margin-top: 14px; font-size: 2.2rem; font-weight: 600; line-height: 1.1; }
+.reco-big small { font-size: .95rem; font-weight: 400; margin-left: 6px; color: var(--muted); }
+.dd { padding: 26px 30px; }
+.ddbar { margin-top: 18px; }
+.ddtrack { position: relative; height: 18px; border-radius: 10px; background: var(--soft); box-shadow: none; }
+.ddfill { position: absolute; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, #2fbf6a, #b8ffd4); box-shadow: none; transition: left .25s cubic-bezier(.3,1.2,.5,1), width .25s cubic-bezier(.3,1.2,.5,1); }
+.ddscale { display: flex; justify-content: space-between; margin-top: 6px; font-size: .74rem; font-weight: 400; color: var(--muted); opacity: .85; }
+.ddlist { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 6px; }
+.ddlist li { font-size: .88rem; font-weight: 400; line-height: 1.65; padding: 7px 12px; border-radius: 10px; background: var(--soft); }
+.warnbox { margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-size: .86rem; line-height: 1.65; background: rgba(217, 119, 6,.12); border-left: 3px solid #ffc85a; }
+.decode-line { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px; margin-top: 12px; border-radius: 18px; background: var(--soft); border: 2px solid var(--line); box-shadow: none; }
+.dchip { font: inherit; font-size: 1.05rem; font-weight: 500; color: var(--ink); cursor: pointer; padding: 10px 16px; border-radius: 12px; border: 1.5px solid rgba(var(--rgb), 0.33); background: rgba(var(--rgb), .08); transition: transform .4s cubic-bezier(.3,1.5,.5,1), background .3s, box-shadow .4s, border-color .3s; }
+.dchip small { display: block; font-size: .66rem; font-weight: 400; color: var(--muted); }
+.dchip:hover { transform: translateY(-3px); background: rgba(var(--rgb), .2); }
+.dchip.on { transform: translateY(-3px); border-color: #fff; background: rgba(var(--rgb), .3); box-shadow: none; }
+.todo { list-style: none; counter-reset: t; padding: 0; margin-top: 14px; display: grid; gap: 8px; }
+.todo li { counter-increment: t; position: relative; padding: 10px 14px 10px 52px; border-radius: 12px; font-size: .88rem; font-weight: 400; line-height: 1.6; background: rgba(var(--rgb), .08); }
+.todo li::before { content: counter(t); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-weight: 500; color: #fff; background: rgb(var(--rgb)); box-shadow: none; }
+.todo b { font-weight: 500; color: var(--ok); margin-right: 4px; }
+.pcs { display: grid; gap: 20px; margin-top: 8px; }
+.pc { display: grid; grid-template-columns: 230px 1.25fr 1fr; gap: 26px; align-items: center; padding: 22px 28px; background: #fff; box-shadow: var(--sh-sm); transition: transform .25s cubic-bezier(.3,1.3,.5,1), box-shadow .25s; }
+.pc::before { background: rgb(var(--tc)); }
+.pc:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.pc.match { box-shadow: var(--sh-md); }
+.pc .lv { display: grid; gap: 8px; }
+.pc .tg { justify-self: start; padding: 5px 14px 6px; border-radius: 12px; font-size: .82rem; font-weight: 600; color: #fff; background: rgb(var(--tc)); box-shadow: none; }
+.pc .cost { font-size: 2rem; font-weight: 600; line-height: 1.15; }
+.pc .lv small { font-size: .78rem; font-weight: 400; color: var(--muted); }
+.pc h4 { font-size: .84rem; font-weight: 400; color: rgb(var(--tc)); margin-bottom: 6px; }
+.pc h3 { font-size: 1rem; font-weight: 600; line-height: 1.55; }
+.pc .flags { display: grid; gap: 6px; margin-top: 10px; }
+.pc .flag { font-size: .8rem; font-weight: 400; line-height: 1.5; padding: 5px 10px; border-radius: 9px; background: var(--soft); }
+.pc .flag.ok { background: rgba(22, 163, 74,.2); color: var(--ok); }
+.pc .flag.bad { background: rgba(220, 38, 38,.2); color: var(--warn); }
+.pc .flag.warn { background: rgba(217, 119, 6,.18); color: var(--warn); }
+.pc ul.sp { list-style: none; padding: 0; display: grid; gap: 6px; }
+.pc ul.sp li { display: flex; justify-content: space-between; gap: 10px; font-size: .86rem; font-weight: 400; padding: 6px 12px; border-radius: 10px; background: var(--soft); }
+.pc ul.sp b { font-weight: 400; color: var(--ok); }
+.pc .gb { margin-top: 10px; font-size: .78rem; font-weight: 400; color: var(--muted); }
+.pc .gb div.t { margin-bottom: 5px; display: flex; justify-content: space-between; }
+.pc .desc2 { margin-top: 10px; font-size: .88rem; font-weight: 400; line-height: 1.7; }
+.insight { margin-top: 18px; padding: 12px 18px; border-radius: 14px; font-size: .9rem; line-height: 1.7; text-align: center; background: rgba(var(--rgb), .12); border: 1.5px dashed rgba(var(--rgb), 0.36); }
+@media (max-width: 900px) {
+.rh, .adv { grid-template-columns: 1fr; }
+.rh-pic { order: -1; }
+.pc { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 560px) {
+.rh, .adv, .dd { padding: 20px 16px; }
+.ladder4 { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.rh-pic img, .pc-wrap, .info-card { animation: none; }
+.ddfill, .mbar i, .lad { transition-duration: .01s; }
+}
+:root { --gpu-line: linear-gradient(90deg, rgb(220, 38, 38) 0%, rgb(220, 38, 38) 10%, rgb(217, 119, 6) 50%, rgb(22, 163, 74) 90%, rgb(22, 163, 74) 100%); --gpu-tint: linear-gradient(90deg, rgba(220, 38, 38,.18) 0%, rgba(217, 119, 6,.09) 50%, rgba(22, 163, 74,.18) 100%); }
+.panel h2 { border-left: 4px solid; border-image: linear-gradient(180deg, rgb(220, 38, 38), rgb(22, 163, 74)) 1; }
+.todo li::before { background: var(--gpu-line); color: #2b0a14; }
+.pc ul.sp b { color: var(--warn); }
+.ladder5 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.grp { margin-bottom: 14px; }
+.grp h3 { font-size: .9rem; font-weight: 400; color: #ffcf8f; margin-bottom: 8px; }
+.gpu-svg { position: relative; width: 100%; max-width: 400px; height: auto; display: block; overflow: visible; filter: drop-shadow(0 6px 10px rgba(12, 36, 97, .16)); }
+.gv { opacity: 0; transform: scale(.94); transform-box: fill-box; transform-origin: center; transition: opacity .25s, transform .25s cubic-bezier(.3,1.4,.5,1); }
+.gv.on { opacity: 1; transform: none; }
+.fan { transform-box: fill-box; transform-origin: center; animation: spinF var(--sp, 3s) linear infinite; }
+@keyframes spinF { to { transform: rotate(360deg); } }
+.gv .glow { transition: opacity .25s; }
+.vs-pills { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 8px 0 18px; }
+.vs { display: grid; grid-template-columns: 1fr 70px 1fr; gap: 14px; align-items: stretch; }
+.vs-badge { align-self: center; justify-self: center; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; font-size: 1.3rem; font-weight: 500; color: #1b2155; background: #fff; box-shadow: none; }
+.vsc { padding: 22px 22px 20px; border-radius: 22px; transition: transform .25s cubic-bezier(.3,1.3,.5,1), box-shadow .25s, opacity .25s, filter .25s; background: rgba(var(--rgb), .04); box-shadow: none; }
+.vsc::before { background: rgb(var(--rgb)); }
+.vsc h3 { font-size: 1.3rem; font-weight: 600; }
+.vsc h3 small { display: block; font-size: .78rem; font-weight: 400; color: var(--muted); }
+.vsc ul { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 7px; }
+.vsc li { font-size: .88rem; font-weight: 400; line-height: 1.65; padding: 7px 12px; border-radius: 10px; background: var(--soft); }
+.vsc .crown { display: none; position: absolute; top: -14px; right: 18px; padding: 4px 14px 6px; border-radius: 12px; font-size: .82rem; font-weight: 500; color: #1b2155; background: #ffd34d; box-shadow: none; }
+.vsc .reason { display: none; margin-top: 12px; padding: 8px 12px; border-radius: 10px; font-size: .84rem; font-weight: 500; line-height: 1.55; color: #1b2155; background: #ffd34d; box-shadow: none; }
+.vsc.has-adv { transform: scale(1.03); box-shadow: none; }
+.vsc.has-adv .crown, .vsc.has-adv .reason { display: block; animation: popIn .5s cubic-bezier(.3,1.5,.5,1); }
+.vsc.no-adv { opacity: .75; filter: saturate(.75); }
+.verdict { margin-top: 18px; text-align: center; padding: 12px 18px; border-radius: 14px; font-size: .92rem; line-height: 1.7; background: var(--soft); border: 1.5px dashed rgba(255, 200, 120, 0.36); }
+.vtank { height: 22px; border-radius: 12px; background: var(--soft); box-shadow: none; overflow: hidden; margin-top: 16px; }
+.vtank i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--gpu-line); box-shadow: none; transition: width .25s cubic-bezier(.3,1.2,.5,1); }
+.brand-info h3 { font-size: 1.15rem; font-weight: 600; }
+.tagc span { border-color: rgba(var(--c), 0.54) !important; background: rgba(var(--c), .12) !important; }
+@media (max-width: 900px) {
+.vs { grid-template-columns: 1fr; }
+.vs-badge { margin: 4px auto; }
+.ladder5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+.fan, .vs-badge { animation: none; }
+.vtank i { transition-duration: .01s; }
+}
+</style>
+<link rel="stylesheet" href="css/tr-theme.css">
+<link rel="stylesheet" href="css/tr-pages.css">
+</head>
+<body data-page="gpu">
+
+
+<div class="topbar"><b>เว็บไซต์โครงงานเพื่อการศึกษา</b> · ข้อมูลและราคาสินค้าเป็นราคาอ้างอิง ไม่มีการขายสินค้าจริง</div>
+<header class="site-header">
+  <div class="hd-main">
+    <button class="hd-burger" id="hdBurger" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="hdNav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="hd-logo" href="menu.html" aria-label="TR · กลับหน้าหลัก">
+      <span class="logo-tile"><img src="images/LOGO.png" alt="TR" onerror="this.style.display='none'"></span>
+      <span class="logo-text"><b>TR Tech Guide</b><small>แนะนำสินค้าไอที</small></span>
+    </a>
+    <form class="hd-search" id="hdSearch" role="search" autocomplete="off">
+      <input type="search" placeholder="ค้นหาหน้าสินค้า เช่น RAM, การ์ดจอ, สมาร์ทโฟน" aria-label="ค้นหาหน้าสินค้า">
+      <button type="submit" aria-label="ค้นหา"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <ul class="sugg" role="listbox"></ul>
+    </form>
+    <div class="hd-actions">
+      <span class="hd-user" id="hdUser"></span>
+      <a class="hd-link" href="menu.html#about">เกี่ยวกับเว็บไซต์</a>
+      <a class="hd-link hd-exit" href="index.html" data-nav>ออกจากเว็บ</a>
+    </div>
+  </div>
+  <nav class="hd-nav" id="hdNav" aria-label="เมนูหลัก">
+    <ul>
+      <li><a class="top" href="menu.html">หน้าหลัก</a></li>
+      <li class="has-dd"><a class="top" href="computer.html" aria-current="page">COMPUTER <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd wide">
+          <a href="ram.html"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="9" rx="1.8"/><path d="M6 8.5v3M10 8.5v3M14 8.5v3M18 8.5v3M5 14.5v3.5M8.5 14.5v3.5M12 14.5v3.5M15.5 14.5v3.5M19 14.5v3.5"/></svg></i><span>RAM<small>หน่วยความจำชั่วคราว</small></span></a>
+          <a href="cpu.html"><i><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></i><span>CPU<small>สมองของคอมพิวเตอร์</small></span></a>
+          <a href="pc-storage.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.2"/><circle cx="16.5" cy="12" r="1.3"/><path d="M6.5 10h5M6.5 14h3"/></svg></i><span>STORAGE<small>ที่เก็บข้อมูล HDD, SSD</small></span></a>
+          <a href="psu.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="3.4"/><path d="M16 9.5h2.5M16 12h2.5M16 14.5h2.5"/></svg></i><span>POWER SUPPLY<small>แหล่งจ่ายไฟ</small></span></a>
+          <a href="mainboard.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6.5" y="6.5" width="5" height="5" rx="1"/><path d="M14.5 7h3M14.5 10h3M6.5 15h11M6.5 18h6"/></svg></i><span>MAINBOARD<small>แผงวงจรหลัก</small></span></a>
+          <a href="gpu.html"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="9" rx="1.8"/><circle cx="8.5" cy="11" r="2.6"/><circle cx="15.5" cy="11" r="2.6"/><path d="M5 15.5v3M9 15.5v3"/></svg></i><span>GPU<small>การ์ดแสดงผล</small></span></a>
+          <a class="all" href="computer.html">ดูหมวด COMPUTER ทั้งหมด →</a>
+        </div></li>
+      <li class="has-dd"><a class="top" href="mobile.html">อุปกรณ์เคลื่อนที่ <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd">
+          <a href="smartphone.html"><i><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><span>สมาร์ทโฟน<small>iPhone, Samsung Galaxy</small></span></a>
+          <a href="tablet.html"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="2.5"/><path d="M11 18h2"/></svg></i><span>แท็บเล็ต<small>iPad, Galaxy Tab</small></span></a>
+          <a href="laptop.html"><i><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.6"/><path d="M2.5 18.5h19l-1.5-3.5H4z"/></svg></i><span>แล็ปท็อป<small>MacBook, Dell, ASUS</small></span></a>
+          <a href="wearables.html"><i><svg viewBox="0 0 24 24"><rect x="7.5" y="7" width="9" height="10" rx="2.5"/><path d="M9.5 7l.7-3.5h3.6l.7 3.5M9.5 17l.7 3.5h3.6l.7-3.5M12 10v2.2l1.4.8"/></svg></i><span>อุปกรณ์สวมใส่<small>Apple Watch, Mi Band</small></span></a>
+          <a class="all" href="mobile.html">ดูอุปกรณ์เคลื่อนที่ทั้งหมด →</a>
+        </div></li>
+      <li class="has-dd"><a class="top" href="storage.html">Storage <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd">
+          <a href="flashdrive.html"><i><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx=".8"/><rect x="7" y="7.5" width="10" height="14" rx="2.4"/><circle cx="12" cy="17.8" r="1"/></svg></i><span>Flash Drive<small>แฟลชไดรฟ์ USB</small></span></a>
+          <a href="sdcard.html"><i><svg viewBox="0 0 24 24"><path d="M6.5 2.5h8.5l3.5 3.5v14a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 20V3.5a1 1 0 0 1 1-1z"/><path d="M8.5 5.5v3M11 5.5v3M13.5 5.5v3"/></svg></i><span>SD Card<small>การ์ดหน่วยความจำ</small></span></a>
+          <a class="all" href="storage.html">ดู Storage ทั้งหมด →</a>
+        </div></li>
+    </ul>
+  </nav>
+</header>
+<div class="crumbs">
+  <div class="crumbs-in">
+    <nav aria-label="เส้นทางหน้า"><ol>
+        <li><a href="menu.html">หน้าหลัก</a></li>
+        <li><a href="computer.html">COMPUTER</a></li>
+        <li aria-current="page">GPU</li>
+    </ol></nav>
+    <a class="btn white" id="back" href="computer.html">← กลับ COMPUTER</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="title">
+      <h1>GPU</h1>
+      <p>การ์ดจอ · หน่วยประมวลผลกราฟิก · เลือกซื้อให้ถูกระดับ ถูกงาน</p>
+    </section>
+
+    <section class="neon panel rh reveal" style="margin-top: 14px">
+      <div>
+        <h2>GPU (การ์ดจอ) คืออะไร</h2>
+        <p><b>GPU (Graphics Processing Unit)</b> คือ หน่วยประมวลผลกราฟิก ทำหน้าที่ประมวลผลภาพ วิดีโอ และกราฟิกต่างๆ เพื่อแสดงผลบนหน้าจอคอมพิวเตอร์ มีความสำคัญในการเล่นเกม งานออกแบบกราฟิก งานตัดต่อวิดีโอ งาน 3D งานประมวลผลภาพ และช่วยประมวลผล AI หรืองานคำนวณบางประเภท</p>
+        <p>การเลือกซื้อการ์ดจอให้ดู <b>ระดับของ GPU</b> <b>ความจุ VRAM</b> และ <b>ความเข้ากันกับเครื่อง</b> เช่น PSU และเคส</p>
+        <div class="tags"><span>เล่นเกมลื่นไหล</span><span>ตัดต่อวิดีโอ</span><span>งาน 3D</span><span>AI</span><span>VRAM</span></div>
+      </div>
+      <div class="rh-pic"><img src="images/GPU.png" alt="GPU" onerror="this.style.display='none'"></div>
+    </section>
+
+    <!-- 1) ที่ปรึกษา -->
+    <div class="sec-head reveal">
+      <h2>คุณควรใช้การ์ดจอระดับไหน</h2>
+      <p>เลือกสิ่งที่คุณทำกับคอมพิวเตอร์ (เลือกได้หลายข้อ) แล้วดูระดับที่แนะนำ พัดลมจะหมุนเร็วขึ้นตามระดับ</p>
+    </div>
+    <section class="neon panel adv reveal">
+      <div>
+        <h3 class="q">คุณใช้คอมพิวเตอร์ทำอะไรบ้าง</h3>
+        <div class="row" id="tasks">
+          <button class="pill" type="button" aria-pressed="false" data-l="0">ใช้งานทั่วไป / ดูหนัง</button>
+          <button class="pill" type="button" aria-pressed="false" data-l="1">เล่นเกมเบื้องต้น</button>
+          <button class="pill" type="button" aria-pressed="false" data-l="2">ตัดต่อวิดีโอ / งานกราฟิก</button>
+          <button class="pill" type="button" aria-pressed="false" data-l="3">เล่นเกมกราฟิกสูง</button>
+          <button class="pill" type="button" aria-pressed="false" data-l="3">งาน 3D / AI / ประมวลผลหนัก</button>
+        </div>
+        <div class="ladder5" id="ladder"><div class="lad" data-l="0">กราฟิกในตัว</div><div class="lad" data-l="1">ระดับ 1</div><div class="lad" data-l="2">ระดับ 2</div><div class="lad" data-l="3">ระดับ 3</div></div>
+      </div>
+      <div>
+        <div class="stick-wrap"><svg class="gpu-svg" viewBox="0 0 380 210" role="img" aria-label="ภาพการ์ดจอที่พัดลมหมุนเร็วขึ้นตามระดับที่แนะนำ"><defs><linearGradient id="gBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1f35"/><stop offset=".5" stop-color="#2a2060"/><stop offset="1" stop-color="#14663a"/></linearGradient></defs><g class="gv on" data-l="0"><rect x="110" y="40" width="160" height="130" rx="18" fill="#1f2f86" stroke="#9fd2ff" stroke-width="4"/><rect x="126" y="56" width="128" height="98" rx="10" fill="#0b1040"/><rect x="140" y="70" width="64" height="70" rx="8" fill="rgba(70,170,255,.35)" stroke="#9fd2ff" stroke-width="2.5"/><text x="172" y="110" text-anchor="middle" font-family="Mitr, Tahoma, sans-serif" font-size="14" fill="#fff">CPU</text><rect x="212" y="70" width="30" height="70" rx="8" fill="rgba(255,190,80,.5)" stroke="#ffcf8f" stroke-width="2.5"/><text x="227" y="110" text-anchor="middle" font-family="Mitr, Tahoma, sans-serif" font-size="11" fill="#fff">GPU</text><text x="190" y="196" text-anchor="middle" font-family="Mitr, Tahoma, sans-serif" font-size="13" fill="#ffe9bf">กราฟิกในตัว CPU</text></g><g class="gv" data-l="1 2 3" id="cardG"><rect x="14" y="44" width="12" height="108" rx="4" fill="#cfd8ff"/><rect x="26" y="40" width="340" height="116" rx="16" fill="url(#gBody)" stroke="#ffd9a8" stroke-width="4"/><g class="fan" style="--sp: var(--spd, 3s)"><circle cx="120" cy="98" r="40" fill="#14205e" stroke="rgba(255,255,255,.35)" stroke-width="2"/><ellipse cx="120" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(0 120 98)"/><ellipse cx="120" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(51 120 98)"/><ellipse cx="120" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(102 120 98)"/><ellipse cx="120" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(154 120 98)"/><ellipse cx="120" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(205 120 98)"/><ellipse cx="120" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(257 120 98)"/><ellipse cx="120" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(308 120 98)"/><circle cx="120" cy="98" r="9" fill="#ffcf8f"/></g><g class="fan" style="--sp: var(--spd, 3s)"><circle cx="260" cy="98" r="40" fill="#14205e" stroke="rgba(255,255,255,.35)" stroke-width="2"/><ellipse cx="260" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(0 260 98)"/><ellipse cx="260" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(51 260 98)"/><ellipse cx="260" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(102 260 98)"/><ellipse cx="260" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(154 260 98)"/><ellipse cx="260" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(205 260 98)"/><ellipse cx="260" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(257 260 98)"/><ellipse cx="260" cy="78" rx="8" ry="19" fill="rgba(255,255,255,.85)" transform="rotate(308 260 98)"/><circle cx="260" cy="98" r="9" fill="#ffcf8f"/></g><path d="M60 160 H300" stroke="#ffd34d" stroke-width="12" stroke-dasharray="9 6" fill="none"/><rect x="318" y="62" width="32" height="14" rx="4" fill="#0b1040" stroke="#ffd9a8" stroke-width="2.5"/><text x="190" y="190" text-anchor="middle" font-family="Mitr, Tahoma, sans-serif" font-size="13" fill="#ffe9bf" id="cardLbl">การ์ดจอแยก</text></g></svg></div>
+        <div class="reco-big" id="recoBig"></div>
+        <div class="info-card" id="recoInfo" aria-live="polite"><p id="recoText"></p></div>
+      </div>
+    </section>
+
+    <!-- 2) Integrated vs Dedicated -->
+    <div class="sec-head reveal">
+      <h2>การ์ดจอออนบอร์ด หรือการ์ดจอแยก</h2>
+      <p>GPU แบ่งเป็น 2 ประเภทหลัก เลือกการใช้งาน แล้วดูว่าแบบไหนมีจุดเด่น</p>
+    </div>
+    <section class="neon panel reveal">
+      <div class="vs-pills" id="vsPills">
+        <button class="pill on" type="button" data-u="general">งานทั่วไป / ดูหนัง</button>
+        <button class="pill" type="button" data-u="game">เล่นเกม</button>
+        <button class="pill" type="button" data-u="edit">ตัดต่อ / งานกราฟิก</button>
+        <button class="pill" type="button" data-u="save">ประหยัดไฟ / ประหยัดงบ</button>
+      </div>
+      <div class="vs" id="vs">
+        <article class="neon vsc integ" style="--rgb: 255, 170, 70">
+          <span class="crown">มีจุดเด่น</span>
+          <h3>Integrated GPU <small>การ์ดจอออนบอร์ด</small></h3>
+          <div class="reason"></div>
+          <ul>
+            <li>เป็น GPU ที่อยู่ภายใน CPU</li>
+            <li>ใช้ RAM ของเครื่องร่วมกัน</li>
+            <li>ประหยัดพลังงาน</li>
+            <li>เหมาะกับงานทั่วไป ดูหนัง และเกมที่ไม่หนักมาก</li>
+          </ul>
+        </article>
+        <div class="vs-badge">VS</div>
+        <article class="neon vsc dedi" style="--rgb: 22, 163, 74">
+          <span class="crown">มีจุดเด่น</span>
+          <h3>Dedicated GPU <small>การ์ดจอแยก</small></h3>
+          <div class="reason"></div>
+          <ul>
+            <li>เป็น GPU ที่ติดตั้งแยกจาก CPU</li>
+            <li>มีหน่วยความจำ VRAM ของตัวเอง</li>
+            <li>มีประสิทธิภาพสูงกว่าโดยทั่วไป</li>
+            <li>เหมาะกับเล่นเกม ตัดต่อ และงานกราฟิก</li>
+          </ul>
+        </article>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </section>
+
+    <!-- 3) VRAM -->
+    <div class="sec-head reveal">
+      <h2>VRAM เท่าไหร่ดี</h2>
+      <p>VRAM คือหน่วยความจำเฉพาะของการ์ดจอ ใช้เก็บข้อมูลภาพ เช่น พื้นผิว โมเดล 3D และรายละเอียดต่างๆ ในเกม เลือกความจุเพื่อดูลักษณะการใช้งาน</p>
+    </div>
+    <section class="neon panel dd reveal">
+      <div class="row" id="vramTabs" role="tablist">
+        <button class="pill" type="button" data-c="0">2GB</button>
+        <button class="pill" type="button" data-c="1">4GB</button>
+        <button class="pill" type="button" data-c="2">6GB</button>
+        <button class="pill on" type="button" data-c="3">8GB</button>
+        <button class="pill" type="button" data-c="4">12GB</button>
+        <button class="pill" type="button" data-c="5">16GB ขึ้นไป</button>
+      </div>
+      <div class="vtank"><i id="vFill"></i></div>
+      <div class="info-card" id="vInfo" aria-live="polite"><h3 id="vTitle"></h3><p id="vText"></p></div>
+      <div class="warnbox">ความเหมาะสมขึ้นอยู่กับรุ่น GPU ความละเอียดหน้าจอ และโปรแกรมที่ใช้งาน ไม่ใช่ดูความจุ VRAM เพียงอย่างเดียว</div>
+    </section>
+
+    <!-- 4) ค่ายผู้ผลิต -->
+    <div class="sec-head reveal">
+      <h2>ค่ายผู้ผลิต GPU ที่นิยม</h2>
+      <p>กดเพื่อดูตระกูลการ์ดจอและเทคโนโลยีเด่นของแต่ละค่าย</p>
+    </div>
+    <section class="neon panel dd reveal">
+      <div class="row" id="brandTabs" role="tablist">
+        <button class="pill on" type="button" data-b="nv">NVIDIA</button>
+        <button class="pill" type="button" data-b="amd">AMD</button>
+        <button class="pill" type="button" data-b="intel">Intel</button>
+      </div>
+      <div class="info-card brand-info" id="brandInfo" aria-live="polite" style="--c: 101, 163, 13"><h3 id="bTitle"></h3><p id="bText"></p><div class="tags tagc" id="bTags"></div></div>
+    </section>
+
+    <!-- 5) ศัพท์ + วิธีเลือก -->
+    <div class="sec-head reveal">
+      <h2>ศัพท์เกี่ยวกับ GPU ที่ควรรู้</h2>
+      <p>กดที่แต่ละคำ เพื่อดูว่าหมายถึงอะไร</p>
+    </div>
+    <section class="neon panel reveal">
+      <div class="decode-line" id="decode">
+        <button class="dchip on" type="button" data-k="vram"><small>ทั่วไป</small>VRAM</button>
+        <button class="dchip" type="button" data-k="cuda"><small>NVIDIA</small>CUDA Cores</button>
+        <button class="dchip" type="button" data-k="sp"><small>AMD</small>Stream Processors</button>
+        <button class="dchip" type="button" data-k="rt"><small>ภาพสมจริง</small>Ray Tracing</button>
+        <button class="dchip" type="button" data-k="dlss"><small>NVIDIA</small>DLSS</button>
+        <button class="dchip" type="button" data-k="fsr"><small>AMD</small>FSR</button>
+        <button class="dchip" type="button" data-k="pcie"><small>ช่องเชื่อมต่อ</small>PCIe</button>
+      </div>
+      <div class="info-card" id="decInfo" aria-live="polite"><h3 id="decTitle"></h3><p id="decText"></p></div>
+      <h3 class="q" style="margin-top:18px;font-size:.95rem;font-weight:400;color:#ffcf8f">วิธีเลือกซื้อ GPU</h3>
+      <ol class="todo">
+        <li><b>เลือกตามการใช้งาน</b> เช่น งานทั่วไป เล่นเกม หรือตัดต่อวิดีโอ</li>
+        <li><b>ตรวจสอบ VRAM</b> ให้เหมาะสมกับเกมและโปรแกรม</li>
+        <li><b>ตรวจสอบ PSU</b> ว่ามีกำลังไฟเพียงพอหรือไม่</li>
+        <li><b>ตรวจสอบขนาดการ์ดจอ</b> ให้สามารถติดตั้งในเคสได้</li>
+        <li><b>ตรวจสอบเมนบอร์ด</b> ว่ามีช่อง PCIe ที่รองรับ</li>
+      </ol>
+    </section>
+
+    <!-- 6) เครื่องของคุณ -->
+    <div class="sec-head reveal">
+      <h2>เครื่องของคุณพร้อมใส่การ์ดจอไหม</h2>
+      <p>เลือกกำลังไฟของ PSU และช่อง PCIe แล้วแถวสินค้าด้านล่างจะบอกว่าใช้ได้หรือไม่</p>
+    </div>
+    <section class="neon panel dd reveal">
+      <div class="grp"><h3>PSU ของคุณกำลังไฟเท่าไหร่</h3><div class="row" data-g="psu"><button class="pill" type="button" data-v="450">ไม่เกิน 450W</button><button class="pill" type="button" data-v="550">550W</button><button class="pill on" type="button" data-v="650">650W</button><button class="pill" type="button" data-v="750">750W ขึ้นไป</button></div></div>
+      <div class="grp"><h3>เมนบอร์ดมีช่อง PCIe สำหรับการ์ดจอไหม</h3><div class="row" data-g="slot"><button class="pill on" type="button" data-v="1">มี</button><button class="pill" type="button" data-v="0">ไม่มี</button></div></div>
+      <div class="warnbox">ค่ากำลังไฟที่ระบุในแต่ละแถวเป็นค่าแนะนำโดยประมาณ ควรตรวจค่าที่ผู้ผลิตการ์ดจอรุ่นนั้นกำหนด และตรวจขนาดการ์ดกับพื้นที่ในเคสก่อนซื้อเสมอ</div>
+    </section>
+
+    <!-- 7) แนะนำสินค้า -->
+    <div class="sec-head reveal">
+      <h2>การแนะนำสินค้า</h2>
+      <p>ตัวอย่าง GPU 3 ระดับ จากงบน้อยไปมาก ระบบจะบอกว่าตรงกับระดับที่แนะนำและใช้กับเครื่องที่เลือกได้หรือไม่</p>
+    </div>
+    <div class="pcs reveal" id="pcs"></div>
+    <div class="insight reveal" id="insight"></div>
+    <p class="prod-note reveal">ราคาเป็นราคาอ้างอิงในช่วงที่จัดทำเว็บไซต์ อาจเปลี่ยนแปลงได้ และข้อมูลสินค้าใช้เพื่อประกอบการแนะนำเท่านั้น</p>
+
+    <section class="neon summary reveal" style="margin: 22px 0 70px">
+      <b>สรุป:</b> GPU เป็นอุปกรณ์ที่ช่วยประมวลผลภาพและกราฟิก มีทั้งแบบออนบอร์ดและการ์ดจอแยก การเลือกซื้อควรพิจารณาประสิทธิภาพ ความจุ VRAM และความเหมาะสมกับอุปกรณ์อื่นๆ ภายในคอมพิวเตอร์
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="ft-top"><div class="ft-top-in">
+    <p>เว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ<small>รวมอุปกรณ์ไอที พร้อมคำแนะนำการเลือกซื้อให้เหมาะกับการใช้งาน</small></p>
+    <button class="btn light" id="toTop" type="button">↑ กลับขึ้นด้านบน</button>
+  </div></div>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <span class="logo-tile"><img src="images/LOGO.png" alt="TR" onerror="this.style.display='none'"></span>
+      <p>เว็บไซต์โครงงานเพื่อการศึกษา แนะนำว่าสินค้าไอทีแต่ละประเภทคืออะไร ทำหน้าที่อะไร มีตัวอย่างสินค้า และแนวทางการเลือกซื้อ ไม่มีการขายสินค้าจริง</p>
+    </div>
+    <div>
+      <h4>COMPUTER</h4>
+      <ul>
+          <li><a href="ram.html">RAM</a></li>
+          <li><a href="cpu.html">CPU</a></li>
+          <li><a href="pc-storage.html">STORAGE</a></li>
+          <li><a href="psu.html">POWER SUPPLY</a></li>
+          <li><a href="mainboard.html">MAINBOARD</a></li>
+          <li><a href="gpu.html">GPU</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>อุปกรณ์เคลื่อนที่ และ Storage</h4>
+      <ul>
+          <li><a href="smartphone.html">สมาร์ทโฟน</a></li>
+          <li><a href="tablet.html">แท็บเล็ต</a></li>
+          <li><a href="laptop.html">แล็ปท็อป</a></li>
+          <li><a href="wearables.html">อุปกรณ์สวมใส่</a></li>
+          <li><a href="flashdrive.html">Flash Drive</a></li>
+          <li><a href="sdcard.html">SD Card</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ผู้จัดทำโครงงาน</h4>
+      <ul class="ft-team">
+        <li>นายธีรัช พวงดอกไม้</li>
+        <li>นายกฤตมุข น้ำเงิน</li>
+        <li>นายภัทรสกล แสนพรม</li>
+        <li>นายพงศกร ศรีจันทร์แก้ว</li>
+      </ul>
+      <p class="ft-note">ข้อมูลสินค้าใช้เพื่อประกอบการแนะนำเท่านั้น ราคาเป็นราคาอ้างอิงในช่วงที่จัดทำเว็บไซต์</p>
+    </div>
+  </div>
+  <div class="ft-bottom"><div class="ft-bottom-in">
+    <span>© โครงงานเว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ</span>
+    <span>จัดทำเพื่อการศึกษาเท่านั้น</span>
+  </div></div>
+</footer>
+
+<div class="fade" id="fade"></div>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ===== เปลี่ยนหน้าแบบ fade ===== */
+  var fade = document.getElementById("fade");
+  requestAnimationFrame(function () { requestAnimationFrame(function () { fade.classList.add("off"); }); });
+  function go(url) {
+    fade.classList.remove("off");
+    setTimeout(function () { window.location.href = url; }, 450);
+  }
+
+  /* ===== ปุ่มกลับ: เอฟเฟกต์กดแล้วย้อนกลับไปหน้า COMPUTER ===== */
+  var back = document.getElementById("back");
+  back.addEventListener("click", function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    var r = back.getBoundingClientRect();
+    var ring = document.createElement("div");
+    ring.className = "ripple";
+    ring.style.width = ring.style.height = "140px";
+    ring.style.left = (r.left + r.width / 2) + "px";
+    ring.style.top = (r.top + r.height / 2) + "px";
+    document.body.appendChild(ring);
+    back.classList.add("pressed");
+    setTimeout(function () { go("computer.html"); }, 150);
+  });
+
+  /* ===== เลื่อนลงแล้วแผงข้อมูลค่อยๆ โผล่ ===== */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+<script>
+/* ===== หน้า GPU ===== */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function clearAnim(e) { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  /* ข้อมูลสินค้า (รุ่น สเปก ร้านค้า และราคาตามที่ผู้จัดทำระบุ) */
+  var products = [
+    { b: "ระดับ 1 · งบน้อย", name: "VGA GEFORCE RTX 3050", gpu: "NVIDIA GeForce RTX 3050", vram: 6, vramTxt: "6GB GDDR6", store: "ihavecpu.com", level: 1, needW: 300, price: 7490, tc: "22, 163, 74", desc: "เหมาะกับการใช้งานทั่วไป เล่นเกมเบื้องต้น และงานกราฟิกไม่หนักมาก" },
+    { b: "ระดับ 2 · งบปานกลาง", name: "GEFORCE RTX 5060", gpu: "NVIDIA GeForce RTX 5060", vram: 8, vramTxt: "8GB GDDR7", store: "OFM Online", level: 2, needW: 450, price: 18110, tc: "37, 99, 235", desc: "เหมาะกับการเล่นเกม งานกราฟิก และงานตัดต่อวิดีโอ" },
+    { b: "ระดับ 3 · งบสูง", name: "GEFORCE RTX 5070 Ti", gpu: "NVIDIA GeForce RTX 5070 Ti", vram: 16, vramTxt: "16GB GDDR7", store: "Shopee", level: 3, needW: 750, price: 62990, tc: "124, 58, 237", desc: "เหมาะกับการเล่นเกมกราฟิกสูง งาน 3D และงานประมวลผลที่ต้องการประสิทธิภาพสูง" }
+  ];
+
+  /* ---- 1) ที่ปรึกษา ---- */
+  var recName = { 0: "กราฟิกในตัว CPU", 1: "การ์ดจอแยก ระดับ 1", 2: "การ์ดจอแยก ระดับ 2", 3: "การ์ดจอแยก ระดับ 3" };
+  var recTexts = {
+    0: "สำหรับงานทั่วไปและดูหนัง กราฟิกในตัว CPU ก็เพียงพอ ประหยัดพลังงานและไม่ต้องซื้อการ์ดจอเพิ่ม (ใช้ RAM ของเครื่องร่วมกัน)",
+    1: "เหมาะกับเล่นเกมเบื้องต้นและงานกราฟิกไม่หนักมาก VRAM ประมาณ 6GB ขึ้นไปกำลังพอดีสำหรับระดับเริ่มต้น",
+    2: "เหมาะกับเล่นเกม งานกราฟิก และตัดต่อวิดีโอ VRAM ประมาณ 8GB เหมาะกับการเล่นเกมและงานตัดต่อทั่วไป",
+    3: "เหมาะกับเล่นเกมกราฟิกสูง งาน 3D และงานหนัก VRAM ประมาณ 12–16GB ขึ้นไป ควรตรวจ PSU และขนาดการ์ดในเคสให้เพียงพอ"
+  };
+  var SPEED = { 1: "3.2s", 2: "1.6s", 3: "0.8s" };
+  var tasks = document.querySelectorAll("#tasks .pill"), lads = document.querySelectorAll(".lad"), gvs = document.querySelectorAll(".gv"), rec = 0;
+  function updateRec() {
+    var mx = 0, n = 0;
+    tasks.forEach(function (t) { if (t.getAttribute("aria-pressed") === "true") { n++; mx = Math.max(mx, parseInt(t.getAttribute("data-l"), 10)); } });
+    rec = mx;
+    lads.forEach(function (l) { l.classList.toggle("on", parseInt(l.getAttribute("data-l"), 10) === rec); });
+    gvs.forEach(function (g) { var ls = g.getAttribute("data-l").split(" "); g.classList.toggle("on", ls.indexOf(String(rec)) > -1); });
+    if (rec > 0) { document.querySelector(".gpu-svg").style.setProperty("--spd", SPEED[rec]); $("cardLbl").textContent = "การ์ดจอแยก · ระดับ " + rec; }
+    $("recoBig").textContent = "แนะนำ " + recName[rec];
+    $("recoText").textContent = (n === 0 ? "ยังไม่ได้เลือกการใช้งาน ถ้าใช้งานทั่วไป กราฟิกในตัวก็เพียงพอ " : "") + recTexts[rec];
+    clearAnim($("recoInfo"));
+    renderCards();
+  }
+  tasks.forEach(function (t) {
+    t.addEventListener("click", function () {
+      var on = t.getAttribute("aria-pressed") !== "true";
+      t.setAttribute("aria-pressed", on ? "true" : "false"); t.classList.toggle("on", on); updateRec();
+    });
+  });
+
+  /* ---- 2) Integrated vs Dedicated ---- */
+  var cardI = document.querySelector(".vsc.integ"), cardD = document.querySelector(".vsc.dedi");
+  var uses = {
+    general: { i: "จุดเด่น: เหมาะกับงานทั่วไปและดูหนัง ไม่ต้องซื้อการ์ดเพิ่ม", d: null, t: "งานทั่วไปและดูหนัง กราฟิกในตัว CPU ก็เพียงพอ ไม่จำเป็นต้องซื้อการ์ดจอแยก" },
+    game:    { i: null, d: "จุดเด่น: มี VRAM ของตัวเอง ประสิทธิภาพสูงกว่าโดยทั่วไป", t: "เล่นเกม การ์ดจอแยกได้เปรียบชัดเจน เพราะมี VRAM ของตัวเองและประสิทธิภาพสูงกว่า ส่วนกราฟิกในตัวเล่นได้เฉพาะเกมที่ไม่หนักมาก" },
+    edit:    { i: null, d: "จุดเด่น: เหมาะกับงานตัดต่อ งาน 3D และงานกราฟิก", t: "ตัดต่อและงานกราฟิก การ์ดจอแยกช่วยประมวลผลภาพและวิดีโอได้เร็วและลื่นกว่า" },
+    save:    { i: "จุดเด่น: ประหยัดพลังงาน และไม่ต้องเสียงบซื้อการ์ดเพิ่ม", d: null, t: "ประหยัดไฟและงบ กราฟิกในตัว CPU ได้เปรียบ เพราะประหยัดพลังงานและไม่ต้องซื้อเพิ่ม แต่ประสิทธิภาพกราฟิกจะจำกัดกว่า" }
+  };
+  function setCard(card, text) {
+    var has = !!text; card.classList.toggle("has-adv", has); card.classList.toggle("no-adv", !has);
+    card.querySelector(".reason").textContent = text || "";
+  }
+  var uBtns = document.querySelectorAll("#vsPills .pill");
+  function showUse(k) {
+    uBtns.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-u") === k); });
+    setCard(cardI, uses[k].i); setCard(cardD, uses[k].d);
+    $("verdict").textContent = uses[k].t; clearAnim($("verdict"));
+  }
+  uBtns.forEach(function (b) { b.addEventListener("click", function () { showUse(b.getAttribute("data-u")); }); });
+  showUse("general");
+
+  /* ---- 3) VRAM ---- */
+  var vr = [["2GB", "งานกราฟิกพื้นฐานและเกมเก่า"], ["4GB", "เกมทั่วไปและงานกราฟิกเบื้องต้น"], ["6GB", "เล่นเกมและงานกราฟิกระดับเริ่มต้น"], ["8GB", "เล่นเกมและงานตัดต่อทั่วไป"], ["12GB", "เกมกราฟิกสูงและงาน 3D"], ["16GB ขึ้นไป", "งานกราฟิกหนักและงานระดับมืออาชีพ"]];
+  var vTabs = document.querySelectorAll("#vramTabs .pill");
+  function showVram(i) {
+    vTabs.forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-c"), 10) === i); });
+    $("vTitle").textContent = "VRAM " + vr[i][0]; $("vText").textContent = vr[i][1];
+    $("vFill").style.width = Math.round((i + 1) / vr.length * 100) + "%"; clearAnim($("vInfo"));
+  }
+  vTabs.forEach(function (b) { b.addEventListener("click", function () { showVram(parseInt(b.getAttribute("data-c"), 10)); }); });
+  showVram(3);
+
+  /* ---- 4) ค่ายผู้ผลิต ---- */
+  var brands = {
+    nv:    { c: "101, 163, 13", t: "NVIDIA", d: "ผลิตการ์ดจอตระกูล GeForce RTX และ GTX มีเทคโนโลยีอย่าง DLSS และ Ray Tracing", tags: ["GeForce RTX", "GeForce GTX", "DLSS", "Ray Tracing"] },
+    amd:   { c: "220, 38, 38", t: "AMD", d: "ผลิตการ์ดจอตระกูล Radeon RX มีเทคโนโลยีอย่าง FSR และ Ray Tracing", tags: ["Radeon RX", "FSR", "Ray Tracing"] },
+    intel: { c: "37, 99, 235", t: "Intel", d: "ผลิตการ์ดจอตระกูล Intel Arc และมีกราฟิกในตัว CPU หลายรุ่น", tags: ["Intel Arc", "กราฟิกในตัว CPU"] }
+  };
+  var bTabs = document.querySelectorAll("#brandTabs .pill");
+  function showBrand(k) {
+    bTabs.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-b") === k); });
+    var o = brands[k], card = $("brandInfo"); card.style.setProperty("--c", o.c);
+    $("bTitle").textContent = o.t; $("bText").textContent = o.d;
+    var tg = $("bTags"); tg.textContent = ""; o.tags.forEach(function (t) { tg.appendChild(el("span", "", t)); });
+    clearAnim(card);
+  }
+  bTabs.forEach(function (b) { b.addEventListener("click", function () { showBrand(b.getAttribute("data-b")); }); });
+  showBrand("nv");
+
+  /* ---- 5) ศัพท์ ---- */
+  var dec = {
+    vram: { t: "VRAM — หน่วยความจำของการ์ดจอ", d: "VRAM (Video Random Access Memory) คือหน่วยความจำเฉพาะของการ์ดจอ ใช้เก็บข้อมูลภาพ เช่น พื้นผิว โมเดล 3D และรายละเอียดต่างๆ ในเกม" },
+    cuda: { t: "CUDA Cores — หน่วยประมวลผลของ NVIDIA", d: "คือหน่วยประมวลผลของการ์ดจอ NVIDIA ใช้ประมวลผลภาพและงานคำนวณพร้อมกันจำนวนมาก แต่ไม่ควรนำจำนวนมาเทียบข้ามค่ายหรือข้ามรุ่นโดยตรง" },
+    sp:   { t: "Stream Processors — หน่วยประมวลผลของ AMD", d: "คือหน่วยประมวลผลของการ์ดจอ AMD ทำหน้าที่คล้ายกับ CUDA Cores ของ NVIDIA ไม่ควรนำจำนวนมาเทียบข้ามค่ายโดยตรง" },
+    rt:   { t: "Ray Tracing — เทคโนโลยีจำลองแสงและเงา", d: "จำลองการเดินทางของแสงเพื่อให้แสง เงา และการสะท้อนในเกมสมจริงขึ้น แต่ใช้พลังประมวลผลสูง จึงต้องใช้การ์ดจอที่รองรับ" },
+    dlss: { t: "DLSS — เทคโนโลยีเพิ่มประสิทธิภาพภาพของ NVIDIA", d: "ช่วยเพิ่มประสิทธิภาพภาพในเกม ทำให้ได้อัตราเฟรมสูงขึ้นโดยภาพยังคมชัด ใช้ได้กับการ์ดจอ NVIDIA ที่รองรับ" },
+    fsr:  { t: "FSR — เทคโนโลยีเพิ่มประสิทธิภาพภาพของ AMD", d: "ช่วยเพิ่มประสิทธิภาพภาพในเกมคล้ายกับ DLSS แต่เป็นเทคโนโลยีของ AMD" },
+    pcie: { t: "PCIe — ช่องเชื่อมต่อการ์ดจอกับเมนบอร์ด", d: "คือช่องบนเมนบอร์ดที่ใช้ติดตั้งการ์ดจอ ต้องตรวจว่าเมนบอร์ดมีช่อง PCIe ที่รองรับก่อนซื้อ" }
+  };
+  var dch = document.querySelectorAll("#decode .dchip");
+  function showDec(k) {
+    dch.forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-k") === k); });
+    $("decTitle").textContent = dec[k].t; $("decText").textContent = dec[k].d; clearAnim($("decInfo"));
+  }
+  dch.forEach(function (c) { c.addEventListener("click", function () { showDec(c.getAttribute("data-k")); }); });
+  showDec("vram");
+
+  /* ---- 6) เครื่องของคุณ ---- */
+  var sel = { psu: 650, slot: 1 };
+  document.querySelectorAll(".dd [data-g]").forEach(function (row) {
+    var g = row.getAttribute("data-g");
+    row.querySelectorAll(".pill").forEach(function (b) {
+      b.addEventListener("click", function () {
+        sel[g] = parseInt(b.getAttribute("data-v"), 10);
+        row.querySelectorAll(".pill").forEach(function (x) { x.classList.toggle("on", x === b); });
+        renderCards();
+      });
+    });
+  });
+
+  /* ---- 7) แถวสินค้า ---- */
+  var box = $("pcs"), cardEls = [], built = false;
+  function money(n) { return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function buildCards() {
+    products.forEach(function (p) {
+      var wrap = el("div", "pc-wrap"), a = el("article", "neon pc"); a.style.setProperty("--tc", p.tc);
+      var lv = el("div", "lv");
+      lv.appendChild(el("span", "tg", p.b)); lv.appendChild(el("div", "cost", "฿" + money(p.price))); lv.appendChild(el("small", "", "ราคาอ้างอิง"));
+      a.appendChild(lv);
+      var mid = el("div");
+      mid.appendChild(el("h4", "", "สินค้าที่แนะนำ")); mid.appendChild(el("h3", "", p.name));
+      var flags = el("div", "flags"); mid.appendChild(flags); mid.appendChild(el("p", "desc2", p.desc)); a.appendChild(mid);
+      var right = el("div");
+      right.appendChild(el("h4", "", "สเปก"));
+      var ul = el("ul", "sp");
+      [["GPU", p.gpu], ["VRAM", p.vramTxt], ["PSU ที่แนะนำ (โดยประมาณ)", "≥ " + p.needW + "W"], ["ร้านค้า", p.store]].forEach(function (r) {
+        var li = el("li", "", r[0] + " "); li.appendChild(el("b", "", r[1])); ul.appendChild(li);
+      });
+      right.appendChild(ul);
+      var gb = el("div", "gb"); var top = el("div", "t"); top.appendChild(el("span", "", "VRAM")); top.appendChild(el("span", "", p.vram + "GB"));
+      gb.appendChild(top); var bar = el("div", "mbar"); var fill = el("i"); fill.setAttribute("data-w", Math.round(p.vram / 16 * 100)); bar.appendChild(fill); gb.appendChild(bar); right.appendChild(gb);
+      a.appendChild(right);
+      wrap.appendChild(a); box.appendChild(wrap); cardEls.push({ card: a, flags: flags, fill: fill });
+    });
+    setTimeout(function () { cardEls.forEach(function (c) { c.fill.style.width = c.fill.getAttribute("data-w") + "%"; }); }, 500);
+    var per = products.map(function (p) { return "฿" + Math.round(p.price / p.vram).toLocaleString("en-US"); });
+    $("insight").textContent = "เมื่อคิดเป็นราคาต่อ VRAM 1GB จากราคาที่ระบุ: ระดับ 1 ประมาณ " + per[0] + " · ระดับ 2 ประมาณ " + per[1] + " · ระดับ 3 ประมาณ " + per[2] + " ยิ่งระดับสูงราคาต่อ GB ยิ่งสูง เพราะราคาการ์ดจอมาจากประสิทธิภาพของตัว GPU ด้วย ไม่ได้ขึ้นกับ VRAM อย่างเดียว";
+    built = true;
+  }
+  function renderCards() {
+    if (!built) return;
+    cardEls.forEach(function (c, i) {
+      var p = products[i], okW = sel.psu >= p.needW, okSlot = !!sel.slot;
+      c.flags.textContent = "";
+      var f1;
+      if (rec === 0) f1 = el("div", "flag", "งานที่เลือกใช้กราฟิกในตัว CPU ก็เพียงพอ ไม่จำเป็นต้องซื้อการ์ดจอแยก");
+      else if (p.level === rec) f1 = el("div", "flag ok", "✔ ตรงกับระดับที่แนะนำ (ระดับ " + rec + ")");
+      else if (p.level < rec) f1 = el("div", "flag warn", "อาจไม่พอสำหรับงานที่เลือก (แนะนำระดับ " + rec + ")");
+      else f1 = el("div", "flag", "แรงกว่าที่แนะนำ (ระดับ " + rec + ") เผื่อใช้งานในอนาคต");
+      c.flags.appendChild(f1);
+      c.flags.appendChild(okW ? el("div", "flag ok", "✔ PSU " + sel.psu + "W เพียงพอ (แนะนำ ≥ " + p.needW + "W)") : el("div", "flag bad", "✖ PSU " + sel.psu + "W อาจไม่พอ (แนะนำ ≥ " + p.needW + "W)"));
+      c.flags.appendChild(okSlot ? el("div", "flag ok", "✔ มีช่อง PCIe สำหรับติดตั้ง") : el("div", "flag bad", "✖ ต้องมีช่อง PCIe บนเมนบอร์ด"));
+      c.card.classList.toggle("match", rec > 0 && p.level === rec && okW && okSlot);
+    });
+  }
+  buildCards();
+  updateRec();
+})();
+</script>
+<script src="js/tr-common.js"></script>
+</body>
+</html>

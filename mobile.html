@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>อุปกรณ์เคลื่อนที่ | เว็บไซต์แนะนำสินค้าไอที</title>
+<style>
+:root { --rgb: 12, 36, 97; }
+* { box-sizing: border-box; margin: 0; }
+.layout { display: grid; grid-template-columns: 330px 1fr; gap: 28px; align-items: start; padding: 12px 0 34px; }
+.side { position: sticky; top: 92px; }
+.pic { padding: 22px; }
+.pic img { display: block; width: 100%; height: auto; max-height: 330px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(var(--rgb), .45)) drop-shadow(0 6px 10px rgba(12, 36, 97, .16)); }
+.info { display: grid; gap: 22px; }
+.panel { padding: 24px 28px; }
+.panel h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; padding-left: 12px; border-left: 4px solid rgb(var(--rgb)); }
+.panel p { font-size: .95rem; font-weight: 400; line-height: 1.85; color: var(--ink); }
+.panel p + p { margin-top: 10px; }
+.panel b { font-weight: 500; color: var(--navy); }
+.cap { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin-top: 4px; }
+.cap th { text-align: left; font-size: .8rem; font-weight: 400; color: var(--muted); opacity: .8; padding: 0 14px 2px; }
+.cap td { padding: 10px 14px; font-size: .93rem; font-weight: 400; background: rgba(var(--rgb), .07); transition: background .25s ease, box-shadow .25s ease; }
+.cap td:first-child { width: 120px; font-weight: 500; font-size: 1.05rem; color: rgb(var(--rgb)); border-radius: 12px 0 0 12px; }
+.cap td:last-child { border-radius: 0 12px 12px 0; }
+.cap tr:hover td { background: rgba(var(--rgb), .16); }
+.ddr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+.ddr-card { padding: 18px 18px 16px; border-radius: 18px; border: 1.5px solid rgba(var(--rgb), 0.42); background: #fff; box-shadow: var(--sh-sm); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.ddr-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.ddr-card h3 { font-size: 1.25rem; font-weight: 600; color: rgb(var(--rgb)); margin-bottom: 8px; }
+.ddr-card ul { padding-left: 18px; }
+.ddr-card li { font-size: .88rem; font-weight: 400; line-height: 1.7; color: var(--ink); }
+.note { padding: 14px 20px; border-radius: 16px; font-size: .88rem; font-weight: 400; line-height: 1.7; color: var(--warn); background: rgba(234, 88, 12,.10); border: 1.5px dashed rgba(255, 170, 80, 0.42); }
+.duty { list-style: none; padding: 0; display: grid; gap: 8px; }
+.duty li { position: relative; padding: 10px 16px 10px 42px; border-radius: 12px; font-size: .93rem; font-weight: 400; line-height: 1.6; color: var(--ink); background: rgba(var(--rgb), .07); transition: background .25s ease; }
+.duty li:hover { background: rgba(var(--rgb), .16); }
+.duty li::before { content: ""; position: absolute; left: 17px; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translateY(-50%); background: rgb(var(--rgb)); box-shadow: none; }
+.sub-title { margin: 20px 0 6px; font-size: 1.05rem; font-weight: 500; color: var(--navy); }
+.ddr.two { grid-template-columns: repeat(2, 1fr); }
+.ddr-card.amd { --rgb: 225, 70, 30; }
+.prod .desc { font-size: .86rem; font-weight: 400; line-height: 1.65; color: var(--ink); padding: 2px 4px 0; }
+.cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 14px 0 70px; }
+.scard { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 350px; padding: 26px 22px 22px; color: inherit; text-decoration: none; outline: none; background: #fff; box-shadow: var(--sh-sm); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.scard::before { background: rgb(var(--rgb)); }
+.scard:hover, .scard:focus-visible { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.scard:active { transform: scale(.98); transition-duration: .12s; }
+.num { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 600; color: #fff; background: rgb(var(--rgb)); box-shadow: none; }
+.sicon { width: 78px; height: 78px; border-radius: 22px; display: grid; place-items: center; border: 1.5px solid rgba(var(--rgb), 0.45); background: rgba(var(--rgb), .1); box-shadow: none; }
+.sicon svg { width: 56%; height: 56%; fill: none; stroke: rgb(var(--rgb)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(var(--rgb), .9)); }
+.scard h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+.scard h3 small { display: block; margin-top: 2px; font-size: .82rem; font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 400; border: 1.5px solid rgba(var(--rgb), 0.48); background: rgba(var(--rgb), .1); }
+.scard p { font-size: .9rem; font-weight: 400; line-height: 1.75; color: var(--ink); }
+.go { margin-top: auto; font-size: .86rem; font-weight: 400; color: rgb(var(--rgb)); }
+.summary { padding: 18px 26px; font-size: .95rem; font-weight: 400; line-height: 1.8; color: var(--ink); }
+.summary b { font-weight: 500; color: var(--navy); }
+.products { padding: 6px 0 72px; }
+.products-head { text-align: center; margin-bottom: 24px; }
+.products-head h2 { font-size: 1.8rem; font-weight: 600; }
+.products-head p { margin-top: 4px; font-weight: 400; color: var(--muted); }
+.prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.prod { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 20px; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.prod:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.badge { align-self: flex-start; font-size: .82rem; font-weight: 500; color: #07264f; padding: 5px 14px 6px; border-radius: 12px; background: #8fd4ff; box-shadow: none; }
+.prod h3 { font-size: 1rem; font-weight: 600; line-height: 1.55; }
+.specs { list-style: none; padding: 0; display: grid; gap: 7px; }
+.specs li { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; font-weight: 400; padding: 6px 12px; border-radius: 10px; background: var(--soft); }
+.specs b { font-weight: 400; color: var(--navy); }
+.price { margin-top: auto; padding-top: 8px; text-align: right; font-size: 1.65rem; font-weight: 600; color: var(--ink); }
+.price small { font-size: .78rem; font-weight: 400; color: var(--muted); margin-right: 8px; }
+.prod-note { margin-top: 24px; text-align: center; font-size: .8rem; font-weight: 400; color: var(--muted); }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .25s ease, transform .25s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.ripple { position: fixed; z-index: 15; pointer-events: none; border-radius: 50%; border: 3px solid var(--line); transform: translate(-50%, -50%) scale(0); animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+@media (max-width: 860px) {
+.layout { grid-template-columns: 1fr; }
+.side { position: static; width: min(300px, 100%); margin: 0 auto; }
+.ddr, .ddr.two, .prod-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+.panel { padding: 20px 18px; }
+.cap td:first-child { width: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.pic, .prod-wrap, .sicon { animation: none; }
+.cwrap { animation: none; }
+.reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 1000px) {
+.cards4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+.cards4 { grid-template-columns: 1fr; }
+.scard { min-height: 320px; }
+}
+</style>
+<link rel="stylesheet" href="css/tr-theme.css">
+<link rel="stylesheet" href="css/tr-pages.css">
+</head>
+<body data-page="mobile">
+
+
+<div class="topbar"><b>เว็บไซต์โครงงานเพื่อการศึกษา</b> · ข้อมูลและราคาสินค้าเป็นราคาอ้างอิง ไม่มีการขายสินค้าจริง</div>
+<header class="site-header">
+  <div class="hd-main">
+    <button class="hd-burger" id="hdBurger" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="hdNav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="hd-logo" href="menu.html" aria-label="TR · กลับหน้าหลัก">
+      <span class="logo-tile"><img src="images/LOGO.png" alt="TR" onerror="this.style.display='none'"></span>
+      <span class="logo-text"><b>TR Tech Guide</b><small>แนะนำสินค้าไอที</small></span>
+    </a>
+    <form class="hd-search" id="hdSearch" role="search" autocomplete="off">
+      <input type="search" placeholder="ค้นหาหน้าสินค้า เช่น RAM, การ์ดจอ, สมาร์ทโฟน" aria-label="ค้นหาหน้าสินค้า">
+      <button type="submit" aria-label="ค้นหา"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <ul class="sugg" role="listbox"></ul>
+    </form>
+    <div class="hd-actions">
+      <span class="hd-user" id="hdUser"></span>
+      <a class="hd-link" href="menu.html#about">เกี่ยวกับเว็บไซต์</a>
+      <a class="hd-link hd-exit" href="index.html" data-nav>ออกจากเว็บ</a>
+    </div>
+  </div>
+  <nav class="hd-nav" id="hdNav" aria-label="เมนูหลัก">
+    <ul>
+      <li><a class="top" href="menu.html">หน้าหลัก</a></li>
+      <li class="has-dd"><a class="top" href="computer.html">COMPUTER <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd wide">
+          <a href="ram.html"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="9" rx="1.8"/><path d="M6 8.5v3M10 8.5v3M14 8.5v3M18 8.5v3M5 14.5v3.5M8.5 14.5v3.5M12 14.5v3.5M15.5 14.5v3.5M19 14.5v3.5"/></svg></i><span>RAM<small>หน่วยความจำชั่วคราว</small></span></a>
+          <a href="cpu.html"><i><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></i><span>CPU<small>สมองของคอมพิวเตอร์</small></span></a>
+          <a href="pc-storage.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.2"/><circle cx="16.5" cy="12" r="1.3"/><path d="M6.5 10h5M6.5 14h3"/></svg></i><span>STORAGE<small>ที่เก็บข้อมูล HDD, SSD</small></span></a>
+          <a href="psu.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="3.4"/><path d="M16 9.5h2.5M16 12h2.5M16 14.5h2.5"/></svg></i><span>POWER SUPPLY<small>แหล่งจ่ายไฟ</small></span></a>
+          <a href="mainboard.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6.5" y="6.5" width="5" height="5" rx="1"/><path d="M14.5 7h3M14.5 10h3M6.5 15h11M6.5 18h6"/></svg></i><span>MAINBOARD<small>แผงวงจรหลัก</small></span></a>
+          <a href="gpu.html"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="9" rx="1.8"/><circle cx="8.5" cy="11" r="2.6"/><circle cx="15.5" cy="11" r="2.6"/><path d="M5 15.5v3M9 15.5v3"/></svg></i><span>GPU<small>การ์ดแสดงผล</small></span></a>
+          <a class="all" href="computer.html">ดูหมวด COMPUTER ทั้งหมด →</a>
+        </div></li>
+      <li class="has-dd"><a class="top" href="mobile.html" aria-current="page">อุปกรณ์เคลื่อนที่ <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd">
+          <a href="smartphone.html"><i><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><span>สมาร์ทโฟน<small>iPhone, Samsung Galaxy</small></span></a>
+          <a href="tablet.html"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="2.5"/><path d="M11 18h2"/></svg></i><span>แท็บเล็ต<small>iPad, Galaxy Tab</small></span></a>
+          <a href="laptop.html"><i><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.6"/><path d="M2.5 18.5h19l-1.5-3.5H4z"/></svg></i><span>แล็ปท็อป<small>MacBook, Dell, ASUS</small></span></a>
+          <a href="wearables.html"><i><svg viewBox="0 0 24 24"><rect x="7.5" y="7" width="9" height="10" rx="2.5"/><path d="M9.5 7l.7-3.5h3.6l.7 3.5M9.5 17l.7 3.5h3.6l.7-3.5M12 10v2.2l1.4.8"/></svg></i><span>อุปกรณ์สวมใส่<small>Apple Watch, Mi Band</small></span></a>
+          <a class="all" href="mobile.html">ดูอุปกรณ์เคลื่อนที่ทั้งหมด →</a>
+        </div></li>
+      <li class="has-dd"><a class="top" href="storage.html">Storage <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd">
+          <a href="flashdrive.html"><i><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx=".8"/><rect x="7" y="7.5" width="10" height="14" rx="2.4"/><circle cx="12" cy="17.8" r="1"/></svg></i><span>Flash Drive<small>แฟลชไดรฟ์ USB</small></span></a>
+          <a href="sdcard.html"><i><svg viewBox="0 0 24 24"><path d="M6.5 2.5h8.5l3.5 3.5v14a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 20V3.5a1 1 0 0 1 1-1z"/><path d="M8.5 5.5v3M11 5.5v3M13.5 5.5v3"/></svg></i><span>SD Card<small>การ์ดหน่วยความจำ</small></span></a>
+          <a class="all" href="storage.html">ดู Storage ทั้งหมด →</a>
+        </div></li>
+    </ul>
+  </nav>
+</header>
+<div class="crumbs">
+  <div class="crumbs-in">
+    <nav aria-label="เส้นทางหน้า"><ol>
+        <li><a href="menu.html">หน้าหลัก</a></li>
+        <li aria-current="page">อุปกรณ์เคลื่อนที่</li>
+    </ol></nav>
+    <a class="btn white" id="back" href="menu.html">← กลับเมนู</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="title">
+      <h1>อุปกรณ์เคลื่อนที่</h1>
+      <p>Mobile Devices</p>
+    </section>
+
+    <section class="neon panel reveal" style="margin-top: 14px">
+      <h2>อุปกรณ์เคลื่อนที่ คืออะไร</h2>
+      <p><b>อุปกรณ์เคลื่อนที่</b> <b>Mobile Devices</b> คือ อุปกรณ์อิเล็กทรอนิกส์ที่สามารถพกพาไปใช้งานในสถานที่ต่างๆ ได้สะดวก โดยส่วนใหญ่ใช้พลังงานจากแบตเตอรี่ และสามารถเชื่อมต่ออินเทอร์เน็ตหรือเครือข่ายไร้สายได้</p>
+    </section>
+
+    <div class="sec-head reveal">
+      <h2>อุปกรณ์เคลื่อนที่ หลักๆ มีดังนี้</h2>
+      <p>กดที่การ์ดเพื่อเข้าไปดูรายละเอียดของอุปกรณ์แต่ละประเภท</p>
+    </div>
+
+    <div class="cards4 reveal">
+      <div class="cwrap">
+        <a class="neon scard" data-nav href="smartphone.html" style="--rgb: 37, 99, 235">
+              <span class="num">1</span>
+              <div class="sicon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+              <h3>สมาร์ทโฟน <small>Smartphone</small></h3>
+              <div class="chips"><span>iPhone</span><span>Samsung Galaxy</span></div>
+              <p>พกพาง่ายที่สุด เน้นโทร สื่อสาร ถ่ายรูป เล่นโซเชียล และใช้แอปทั่วไป</p>
+              <span class="go">ดูรายละเอียด ›</span>
+            </a>
+      </div>
+      <div class="cwrap">
+        <a class="neon scard" data-nav href="tablet.html" style="--rgb: 124, 58, 237">
+              <span class="num">2</span>
+              <div class="sicon"><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div>
+              <h3>แท็บเล็ต <small>Tablet</small></h3>
+              <div class="chips"><span>iPad</span><span>Galaxy Tab</span></div>
+              <p>จอใหญ่กว่าสมาร์ทโฟน เหมาะสำหรับอ่านหนังสือ ดูหนัง จดบันทึก และวาดรูป</p>
+              <span class="go">ดูรายละเอียด ›</span>
+            </a>
+      </div>
+      <div class="cwrap">
+        <a class="neon scard" data-nav href="laptop.html" style="--rgb: 22, 163, 74">
+              <span class="num">3</span>
+              <div class="sicon"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.6"/><path d="M2.5 18.5h19l-1.5-3.5H4z"/></svg></div>
+              <h3>แล็ปท็อป <small>Laptop / Notebook</small></h3>
+              <div class="chips"><span>MacBook</span><span>Dell</span><span>ASUS</span></div>
+              <p>ประสิทธิภาพสูง มีคีย์บอร์ดในตัว เหมาะกับงานเอกสาร ตัดต่อ หรือเขียนโปรแกรม</p>
+              <span class="go">ดูรายละเอียด ›</span>
+            </a>
+      </div>
+      <div class="cwrap">
+        <a class="neon scard" data-nav href="wearables.html" style="--rgb: 219, 39, 119">
+              <span class="num">4</span>
+              <div class="sicon"><svg viewBox="0 0 24 24"><rect x="7.5" y="7" width="9" height="10" rx="2.5"/><path d="M9.5 7l.7-3.5h3.6l.7 3.5M9.5 17l.7 3.5h3.6l.7-3.5M12 10v2.2l1.4.8"/></svg></div>
+              <h3>อุปกรณ์สวมใส่ <small>Wearables</small></h3>
+              <div class="chips"><span>Apple Watch</span><span>Galaxy Watch</span><span>Mi Band</span></div>
+              <p>สวมติดร่างกาย เน้นติดตามสุขภาพ การออกกำลังกาย และดูการแจ้งเตือนแบบรวดเร็ว</p>
+              <span class="go">ดูรายละเอียด ›</span>
+            </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="ft-top"><div class="ft-top-in">
+    <p>เว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ<small>รวมอุปกรณ์ไอที พร้อมคำแนะนำการเลือกซื้อให้เหมาะกับการใช้งาน</small></p>
+    <button class="btn light" id="toTop" type="button">↑ กลับขึ้นด้านบน</button>
+  </div></div>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <span class="logo-tile"><img src="images/LOGO.png" alt="TR" onerror="this.style.display='none'"></span>
+      <p>เว็บไซต์โครงงานเพื่อการศึกษา แนะนำว่าสินค้าไอทีแต่ละประเภทคืออะไร ทำหน้าที่อะไร มีตัวอย่างสินค้า และแนวทางการเลือกซื้อ ไม่มีการขายสินค้าจริง</p>
+    </div>
+    <div>
+      <h4>COMPUTER</h4>
+      <ul>
+          <li><a href="ram.html">RAM</a></li>
+          <li><a href="cpu.html">CPU</a></li>
+          <li><a href="pc-storage.html">STORAGE</a></li>
+          <li><a href="psu.html">POWER SUPPLY</a></li>
+          <li><a href="mainboard.html">MAINBOARD</a></li>
+          <li><a href="gpu.html">GPU</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>อุปกรณ์เคลื่อนที่ และ Storage</h4>
+      <ul>
+          <li><a href="smartphone.html">สมาร์ทโฟน</a></li>
+          <li><a href="tablet.html">แท็บเล็ต</a></li>
+          <li><a href="laptop.html">แล็ปท็อป</a></li>
+          <li><a href="wearables.html">อุปกรณ์สวมใส่</a></li>
+          <li><a href="flashdrive.html">Flash Drive</a></li>
+          <li><a href="sdcard.html">SD Card</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ผู้จัดทำโครงงาน</h4>
+      <ul class="ft-team">
+        <li>นายธีรัช พวงดอกไม้</li>
+        <li>นายกฤตมุข น้ำเงิน</li>
+        <li>นายภัทรสกล แสนพรม</li>
+        <li>นายพงศกร ศรีจันทร์แก้ว</li>
+      </ul>
+      <p class="ft-note">ข้อมูลสินค้าใช้เพื่อประกอบการแนะนำเท่านั้น ราคาเป็นราคาอ้างอิงในช่วงที่จัดทำเว็บไซต์</p>
+    </div>
+  </div>
+  <div class="ft-bottom"><div class="ft-bottom-in">
+    <span>© โครงงานเว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ</span>
+    <span>จัดทำเพื่อการศึกษาเท่านั้น</span>
+  </div></div>
+</footer>
+
+<div class="fade" id="fade"></div>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ===== เปลี่ยนหน้าแบบ fade ===== */
+  var fade = document.getElementById("fade");
+  requestAnimationFrame(function () { requestAnimationFrame(function () { fade.classList.add("off"); }); });
+  function go(url) {
+    fade.classList.remove("off");
+    setTimeout(function () { window.location.href = url; }, 450);
+  }
+
+  /* ===== ปุ่มกลับ: เอฟเฟกต์กดแล้วย้อนกลับไปหน้า COMPUTER ===== */
+  var back = document.getElementById("back");
+  back.addEventListener("click", function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    var r = back.getBoundingClientRect();
+    var ring = document.createElement("div");
+    ring.className = "ripple";
+    ring.style.width = ring.style.height = "140px";
+    ring.style.left = (r.left + r.width / 2) + "px";
+    ring.style.top = (r.top + r.height / 2) + "px";
+    document.body.appendChild(ring);
+    back.classList.add("pressed");
+    setTimeout(function () { go("menu.html"); }, 150);
+  });
+
+  /* ===== เลื่อนลงแล้วแผงข้อมูลค่อยๆ โผล่ ===== */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+<script src="js/tr-common.js"></script>
+</body>
+</html>

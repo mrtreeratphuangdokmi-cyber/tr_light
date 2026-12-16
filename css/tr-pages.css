@@ -1,0 +1,63 @@
+/* page-specific adjustments */
+
+/* ===== illustration contrast fixes (light theme) ===== */
+/* mainboard — SVG board + size box */
+body[data-page="mainboard"] .bd-svg > rect:first-child { fill: #eef2fa; stroke: var(--navy); stroke-width: 3; }
+body[data-page="mainboard"] .bd-svg > path { stroke: var(--navy); opacity: .55; }
+body[data-page="mainboard"] .pt .sh { fill: rgba(12,36,97,.08); stroke: rgba(12,36,97,.55); }
+body[data-page="mainboard"] .pt .ink { stroke: rgba(12,36,97,.6); }
+body[data-page="mainboard"] .pt text { fill: var(--navy); font-weight: 600; }
+body[data-page="mainboard"] .pt:hover .sh, body[data-page="mainboard"] .pt:focus-visible .sh { fill: rgba(12,36,97,.2); stroke: var(--navy); }
+body[data-page="mainboard"] .pt.on .sh { fill: rgba(245,183,0,.55); stroke: var(--navy); }
+body[data-page="mainboard"] .bd-r { background: #eef2fa; border-color: var(--navy); color: var(--navy); }
+body[data-page="mainboard"] .bd-r b { color: var(--navy); font-weight: 600; }
+body[data-page="mainboard"] .bd-r small { color: var(--muted); }
+
+/* psu — cable diagram + size box */
+body[data-page="psu"] .cab-svg > rect:first-child { fill: #eef2fa; stroke: var(--navy); }
+body[data-page="psu"] .cab-svg text { fill: var(--navy); font-weight: 500; }
+body[data-page="psu"] .wire { stroke: rgba(12,36,97,.22); }
+body[data-page="psu"] .wire.on { stroke: var(--navy); }
+body[data-page="psu"] .node-r { fill: #fff; stroke: rgba(12,36,97,.35); }
+body[data-page="psu"] .nd.on .node-r { fill: rgba(245,183,0,.35); stroke: var(--navy); }
+body[data-page="psu"] .port { fill: var(--navy); }
+body[data-page="psu"] .port.on { fill: #f5b700; }
+body[data-page="psu"] .psu-r { background: #eef2fa; border-color: var(--navy); color: var(--navy); }
+body[data-page="psu"] .psu-r b { color: var(--navy); font-weight: 600; }
+
+/* cpu — soften yellow highlight chips */
+body[data-page="cpu"] .vsc .crown, body[data-page="cpu"] .vsc .reason { background: #fff3c4; color: #5c4400; border: 1px solid #f0dc9a; }
+
+/* computer — GPU card icon gradient → navy */
+body[data-page="computer"] #gGpu stop { stop-color: #0c2461; }
+
+/* pc-storage — prevent grid blow-out on narrow screens */
+body[data-page="pc-storage"] .layout > *, body[data-page="pc-storage"] .info > * { min-width: 0; }
+@media (max-width: 860px) {
+  body[data-page="pc-storage"] .layout { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="pc-storage"] .info { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="pc-storage"] .ddr, body[data-page="pc-storage"] .ddr.two, body[data-page="pc-storage"] .prod-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* smartphone — light illustration (was dark navy) */
+body[data-page="smartphone"] #phBody stop:first-child { stop-color: #f3f6fc; }
+body[data-page="smartphone"] #phBody stop:last-child { stop-color: #dfe7f6; }
+body[data-page="smartphone"] .phone-svg > rect:first-of-type { stroke: #9db0d6; }
+body[data-page="smartphone"] .phone-svg > rect[fill="#9fd2ff"] { fill: #b9c7e3; }
+body[data-page="smartphone"] .part .shape { fill: #fff; stroke: #8ea3cf; }
+body[data-page="smartphone"] .part .ink { stroke: #5b72a8; }
+body[data-page="smartphone"] .part .lbl { fill: #52628a; font-weight: 500; }
+body[data-page="smartphone"] .part:hover .shape, body[data-page="smartphone"] .part:focus-visible .shape { fill: #e6edfb; stroke: var(--navy); }
+body[data-page="smartphone"] .part.on .shape { fill: #cfdcf5; stroke: var(--navy); }
+body[data-page="smartphone"] .part.on .ink { stroke: var(--navy); }
+
+/* tablet — size comparison devices */
+body[data-page="tablet"] .dev { background: #e9eefa; border-color: #8ea3cf; color: var(--navy); }
+body[data-page="tablet"] .dev b { color: var(--navy); font-weight: 600; }
+body[data-page="tablet"] .dev small { color: var(--muted); }
+body[data-page="tablet"] .dev.phone { background: #f3f6fc; opacity: 1; }
+
+body[data-page="smartphone"] .ptab { background: #fff; border-color: var(--line); }
+body[data-page="smartphone"] .ptab b { color: #fff; background: var(--navy); }
+body[data-page="smartphone"] .ptab:hover { background: var(--soft); }
+body[data-page="smartphone"] .ptab.on { background: #e9eefa; border-color: var(--navy); }

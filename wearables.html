@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>อุปกรณ์สวมใส่ | เว็บไซต์แนะนำสินค้าไอที</title>
+<style>
+:root { --rgb: 12, 36, 97; }
+* { box-sizing: border-box; margin: 0; }
+.layout { display: grid; grid-template-columns: 330px 1fr; gap: 28px; align-items: start; padding: 12px 0 34px; }
+.side { position: sticky; top: 92px; }
+.pic { padding: 22px; }
+.pic img { display: block; width: 100%; height: auto; max-height: 330px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(var(--rgb), .45)) drop-shadow(0 6px 10px rgba(12, 36, 97, .16)); }
+.info { display: grid; gap: 22px; }
+.panel { padding: 24px 28px; }
+.panel h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; padding-left: 12px; border-left: 4px solid rgb(var(--rgb)); }
+.panel p { font-size: .95rem; font-weight: 400; line-height: 1.85; color: var(--ink); }
+.panel p + p { margin-top: 10px; }
+.panel b { font-weight: 500; color: var(--navy); }
+.cap { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin-top: 4px; }
+.cap th { text-align: left; font-size: .8rem; font-weight: 400; color: var(--muted); opacity: .8; padding: 0 14px 2px; }
+.cap td { padding: 10px 14px; font-size: .93rem; font-weight: 400; background: rgba(var(--rgb), .07); transition: background .25s ease, box-shadow .25s ease; }
+.cap td:first-child { width: 120px; font-weight: 500; font-size: 1.05rem; color: rgb(var(--rgb)); border-radius: 12px 0 0 12px; }
+.cap td:last-child { border-radius: 0 12px 12px 0; }
+.cap tr:hover td { background: rgba(var(--rgb), .16); }
+.ddr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+.ddr-card { padding: 18px 18px 16px; border-radius: 18px; border: 1.5px solid rgba(var(--rgb), 0.42); background: #fff; box-shadow: var(--sh-sm); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.ddr-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.ddr-card h3 { font-size: 1.25rem; font-weight: 600; color: rgb(var(--rgb)); margin-bottom: 8px; }
+.ddr-card ul { padding-left: 18px; }
+.ddr-card li { font-size: .88rem; font-weight: 400; line-height: 1.7; color: var(--ink); }
+.note { padding: 14px 20px; border-radius: 16px; font-size: .88rem; font-weight: 400; line-height: 1.7; color: var(--warn); background: rgba(234, 88, 12,.10); border: 1.5px dashed rgba(255, 170, 80, 0.42); }
+.duty { list-style: none; padding: 0; display: grid; gap: 8px; }
+.duty li { position: relative; padding: 10px 16px 10px 42px; border-radius: 12px; font-size: .93rem; font-weight: 400; line-height: 1.6; color: var(--ink); background: rgba(var(--rgb), .07); transition: background .25s ease; }
+.duty li:hover { background: rgba(var(--rgb), .16); }
+.duty li::before { content: ""; position: absolute; left: 17px; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translateY(-50%); background: rgb(var(--rgb)); box-shadow: none; }
+.sub-title { margin: 20px 0 6px; font-size: 1.05rem; font-weight: 500; color: var(--navy); }
+.ddr.two { grid-template-columns: repeat(2, 1fr); }
+.ddr-card.amd { --rgb: 225, 70, 30; }
+.prod .desc { font-size: .86rem; font-weight: 400; line-height: 1.65; color: var(--ink); padding: 2px 4px 0; }
+.cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 14px 0 70px; }
+.scard { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 350px; padding: 26px 22px 22px; color: inherit; text-decoration: none; outline: none; background: #fff; box-shadow: var(--sh-sm); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.scard::before { background: rgb(var(--rgb)); }
+.scard:hover, .scard:focus-visible { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.scard:active { transform: scale(.98); transition-duration: .12s; }
+.num { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 600; color: #fff; background: rgb(var(--rgb)); box-shadow: none; }
+.sicon { width: 78px; height: 78px; border-radius: 22px; display: grid; place-items: center; border: 1.5px solid rgba(var(--rgb), 0.45); background: rgba(var(--rgb), .1); box-shadow: none; }
+.sicon svg { width: 56%; height: 56%; fill: none; stroke: rgb(var(--rgb)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(var(--rgb), .9)); }
+.scard h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+.scard h3 small { display: block; margin-top: 2px; font-size: .82rem; font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 400; border: 1.5px solid rgba(var(--rgb), 0.48); background: rgba(var(--rgb), .1); }
+.scard p { font-size: .9rem; font-weight: 400; line-height: 1.75; color: var(--ink); }
+.go { margin-top: auto; font-size: .86rem; font-weight: 400; color: rgb(var(--rgb)); }
+.summary { padding: 18px 26px; font-size: .95rem; font-weight: 400; line-height: 1.8; color: var(--ink); }
+.summary b { font-weight: 500; color: var(--navy); }
+.products { padding: 6px 0 72px; }
+.products-head { text-align: center; margin-bottom: 24px; }
+.products-head h2 { font-size: 1.8rem; font-weight: 600; }
+.products-head p { margin-top: 4px; font-weight: 400; color: var(--muted); }
+.prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.prod { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 20px; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+.prod:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.badge { align-self: flex-start; font-size: .82rem; font-weight: 500; color: #07264f; padding: 5px 14px 6px; border-radius: 12px; background: #8fd4ff; box-shadow: none; }
+.prod h3 { font-size: 1rem; font-weight: 600; line-height: 1.55; }
+.specs { list-style: none; padding: 0; display: grid; gap: 7px; }
+.specs li { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; font-weight: 400; padding: 6px 12px; border-radius: 10px; background: var(--soft); }
+.specs b { font-weight: 400; color: var(--navy); }
+.price { margin-top: auto; padding-top: 8px; text-align: right; font-size: 1.65rem; font-weight: 600; color: var(--ink); }
+.price small { font-size: .78rem; font-weight: 400; color: var(--muted); margin-right: 8px; }
+.prod-note { margin-top: 24px; text-align: center; font-size: .8rem; font-weight: 400; color: var(--muted); }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .25s ease, transform .25s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.ripple { position: fixed; z-index: 15; pointer-events: none; border-radius: 50%; border: 3px solid var(--line); transform: translate(-50%, -50%) scale(0); animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+@media (max-width: 860px) {
+.layout { grid-template-columns: 1fr; }
+.side { position: static; width: min(300px, 100%); margin: 0 auto; }
+.ddr, .ddr.two, .prod-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+.panel { padding: 20px 18px; }
+.cap td:first-child { width: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.pic, .prod-wrap, .sicon { animation: none; }
+.cwrap { animation: none; }
+.reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 1000px) {
+.cards4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+.cards4 { grid-template-columns: 1fr; }
+.scard { min-height: 320px; }
+}
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tags span { padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 400; border: 1.5px solid rgba(var(--rgb), 0.48); background: rgba(var(--rgb), .1); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill { font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; padding: 9px 16px 11px; border-radius: 14px; color: var(--ink); background: var(--soft); border: 1.5px solid rgba(var(--rgb), 0.42); box-shadow: none; transition: transform .1s, box-shadow .1s, background .3s, color .3s; }
+.pill:hover { background: rgba(var(--rgb), .2); }
+.pill.on { color: #1b2155; background: #fff; border-color: #fff; box-shadow: none; }
+.pill:active { transform: translateY(3px); box-shadow: none; }
+.pill:focus-visible, .hot:focus-visible, .chk:focus-visible, .crown-btn:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+.info-card { margin-top: 14px; padding: 14px 18px; border-radius: 16px; background: rgba(var(--rgb), .1); border: 1.5px dashed rgba(var(--rgb), 0.36); animation: popIn .5s cubic-bezier(.3,1.2,.5,1); }
+@keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.info-card h3 { font-size: 1.1rem; font-weight: 600; }
+.info-card p { margin-top: 6px; font-size: .9rem; font-weight: 400; line-height: 1.8; color: var(--ink); }
+.mbar { height: 12px; border-radius: 10px; background: var(--soft); overflow: hidden; box-shadow: none; }
+.mbar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #d6458f, #ffc2e3); box-shadow: none; transition: width .25s cubic-bezier(.3,1.2,.5,1); }
+.wx { display: grid; grid-template-columns: 1fr 1.05fr; gap: 30px; align-items: center; padding: 26px 30px; }
+.wstage { position: relative; display: grid; place-items: center; }
+.wstage::before { content: ""; position: absolute; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(var(--rgb), 0.14), transparent 66%); pointer-events: none; }
+.wsvg { position: relative; width: 100%; max-width: 300px; height: auto; overflow: visible; filter: drop-shadow(0 6px 10px rgba(12, 36, 97, .16)); }
+.wsvg:hover { animation-play-state: paused; }
+.watch-g { transform-box: fill-box; transform-origin: center; }
+.watch-g.buzz { animation: buzz .6s ease 2; }
+@keyframes buzz { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px) rotate(-2deg); } 40% { transform: translateX(6px) rotate(2deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.crown-btn { cursor: pointer; outline: none; }
+.crown-btn rect { transition: transform .15s; transform-box: fill-box; transform-origin: right center; }
+.crown-btn:hover rect:not(.hit), .crown-btn:focus-visible rect:not(.hit) { fill: #fff; }
+.crown-btn:active rect { transform: translateX(4px); }
+.wscr { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.wscr.on { opacity: 1; }
+.beat { transform-box: fill-box; transform-origin: center; }
+.wscr.on .beat { animation: beat .85s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } 45% { transform: scale(1.14); } }
+.ecg { stroke-dasharray: .45 .55; stroke-dashoffset: 1; }
+.wscr.on .ecg { animation: ecg 1.8s linear infinite; }
+@keyframes ecg { to { stroke-dashoffset: 0; } }
+.ring-p { transition: stroke-dashoffset 1.4s cubic-bezier(.3,1,.4,1); stroke-dashoffset: 302; }
+.wscr.on .ring-p { stroke-dashoffset: 84; }
+.sbar { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.wscr.on .sbar { transform: scaleY(1); }
+.wscr.on .sbar:nth-child(2) { transition-delay: .06s; }
+.wscr.on .sbar:nth-child(3) { transition-delay: .12s; }
+.wscr.on .sbar:nth-child(4) { transition-delay: .18s; }
+.wscr.on .sbar:nth-child(5) { transition-delay: .24s; }
+.wscr.on .sbar:nth-child(6) { transition-delay: .3s; }
+.wscr.on .sbar:nth-child(7) { transition-delay: .36s; }
+.wscr.on .sbar:nth-child(8) { transition-delay: .42s; }
+.nbub { transform: translateY(30px); opacity: 0; transition: transform .25s cubic-bezier(.3,1.5,.5,1) .15s, opacity .4s .15s; }
+.wscr.on .nbub { transform: none; opacity: 1; }
+.hintx { margin-top: 8px; text-align: center; font-size: .8rem; font-weight: 400; color: var(--muted); opacity: .85; }
+.bm { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 34px; align-items: center; padding: 26px 30px; }
+.bm-stage { position: relative; width: 100%; max-width: 280px; margin: 0 auto; }
+.bm-stage svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 0 14px rgba(var(--rgb), .35)); }
+.hot { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 50%; cursor: pointer; border: 2px solid #fff; background: rgba(var(--rgb), .55); color: var(--ink); font: inherit; font-weight: 500; font-size: .85rem; display: grid; place-items: center; box-shadow: none; transition: transform .4s cubic-bezier(.3,1.5,.5,1), background .3s; }
+.hot::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(var(--rgb), 0.48); }
+.hot:hover { transform: translateY(-3px); }
+.hot.on { background: #fff; color: #1b2155; transform: translateY(-3px); }
+.dev-list { list-style: none; padding: 0; display: grid; gap: 7px; margin-top: 10px; }
+.dev-list li { font-size: .88rem; font-weight: 400; line-height: 1.65; padding: 7px 12px; border-radius: 10px; background: var(--soft); }
+.cx { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 10px; }
+.cx-card { padding: 20px 22px; border-radius: 20px; border: 2px solid rgb(var(--c)); background: #fff; box-shadow: var(--sh-sm); transition: transform .25s cubic-bezier(.3,1.3,.5,1), box-shadow .25s, opacity .25s; }
+.cx-card h3 { font-size: 1.25rem; font-weight: 600; }
+.cx-card h3 small { display: block; font-size: .78rem; font-weight: 400; color: var(--muted); }
+.cx-m { display: grid; gap: 10px; margin-top: 14px; }
+.cx-m div { display: grid; grid-template-columns: 82px 1fr; gap: 10px; align-items: center; font-size: .84rem; font-weight: 400; }
+.cx-card .mbar i { background: linear-gradient(90deg, rgba(var(--c), .6), rgb(var(--c))); box-shadow: none; }
+.slider-wrap { margin: 18px auto 0; max-width: 640px; }
+.slider-labels { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 400; color: var(--muted); }
+input[type=range].wslider { width: 100%; margin: 8px 0 0; background: transparent; -webkit-appearance: none; appearance: none; height: 34px; cursor: pointer; }
+input[type=range].wslider::-webkit-slider-runnable-track { height: 12px; border-radius: 10px; background: linear-gradient(90deg, #4ade80, #ff6ebe); box-shadow: none; }
+input[type=range].wslider::-moz-range-track { height: 12px; border-radius: 10px; background: linear-gradient(90deg, #4ade80, #ff6ebe); }
+input[type=range].wslider::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -11px; border-radius: 12px; background: #fff; border: 0; box-shadow: none; }
+input[type=range].wslider::-moz-range-thumb { width: 34px; height: 34px; border-radius: 12px; background: #fff; border: 0; box-shadow: none; }
+.pickx { margin-top: 16px; padding: 14px 18px; border-radius: 14px; text-align: center; font-size: .92rem; line-height: 1.75; background: rgba(var(--rgb), .12); border: 1.5px dashed rgba(var(--rgb), 0.36); }
+.pickx b { color: var(--warn); font-weight: 500; }
+.ck-top { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.ck-ring { position: relative; width: 92px; height: 92px; flex: none; }
+.ck-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ck-ring circle { fill: none; stroke-width: 9; }
+.ck-ring .bg { stroke: rgba(255,255,255,.12); }
+.ck-ring .fg { stroke: rgb(var(--rgb)); stroke-linecap: round; stroke-dasharray: 238.8; stroke-dashoffset: 238.8; filter: drop-shadow(0 0 6px rgba(var(--rgb), .9)); transition: stroke-dashoffset .25s cubic-bezier(.3,1.2,.5,1); }
+.ck-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.2rem; font-weight: 500; }
+.ck-msg { font-size: .95rem; font-weight: 400; line-height: 1.7; }
+.ck-msg strong { display: block; font-size: 1.1rem; font-weight: 500; }
+.ck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.chk { position: relative; display: block; text-align: left; font: inherit; color: var(--ink); cursor: pointer; padding: 18px 18px 16px 18px; border-radius: 18px; border: 1.5px solid rgba(var(--rgb), 0.30); background: rgba(var(--rgb), .06); transition: transform .25s cubic-bezier(.3,1.4,.5,1), background .4s, border-color .4s, box-shadow .25s; }
+.chk:hover { transform: translateY(-4px); background: rgba(var(--rgb), .14); }
+.chk h4 { font-size: 1rem; font-weight: 600; padding-right: 34px; }
+.chk p { margin-top: 6px; font-size: .84rem; font-weight: 400; line-height: 1.7; color: var(--ink); }
+.chk .tick { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--line); display: grid; place-items: center; transition: background .3s, border-color .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.chk .tick svg { width: 16px; height: 16px; fill: none; stroke: #1b2155; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .4s ease .1s; }
+.chk[aria-checked="true"] { border-color: #fff; background: rgba(var(--rgb), .22); box-shadow: none; }
+.chk[aria-checked="true"] .tick { background: #fff; border-color: #fff; transform: scale(1.1); }
+.chk[aria-checked="true"] .tick svg { stroke-dashoffset: 0; }
+.tl { position: relative; margin-top: 20px; padding: 6px 0; }
+.tl::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; border-radius: 6px; background: linear-gradient(180deg, #4ade80, #ff6ebe, #aa6eff); box-shadow: none; }
+.tl-item { position: relative; width: 50%; padding: 0 44px 30px 0; }
+.tl-item:nth-child(even) { margin-left: 50%; padding: 0 0 30px 44px; }
+.tl-item .node { position: absolute; top: 18px; right: -22px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem; font-weight: 500; color: #fff; background: rgb(var(--tc)); box-shadow: none; z-index: 2; }
+.tl-item:nth-child(even) .node { right: auto; left: -22px; }
+.tl-card { padding: 20px 22px; transition: transform .25s cubic-bezier(.3,1.3,.5,1), box-shadow .25s; background: #fff; box-shadow: var(--sh-sm); }
+.tl-card::before { background: rgb(var(--tc)); }
+.tl-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.tl-card .tg { display: inline-block; padding: 5px 14px 6px; border-radius: 12px; font-size: .82rem; font-weight: 600; color: #fff; background: rgb(var(--tc)); box-shadow: none; }
+.tl-card strong { display: block; margin-top: 10px; font-size: 1.45rem; font-weight: 500; }
+.tl-card small { font-size: .78rem; font-weight: 400; color: var(--muted); }
+.tl-card h4 { font-size: .84rem; font-weight: 400; color: rgb(var(--tc)); margin: 12px 0 6px; }
+.tl-card .tags span { border-color: rgba(var(--tc), 0.51); background: rgba(var(--tc), .1); }
+.tl-card ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.tl-card li { font-size: .86rem; font-weight: 400; line-height: 1.6; padding: 6px 12px; border-radius: 10px; background: var(--soft); }
+.tl-card p { margin-top: 10px; font-size: .88rem; line-height: 1.7; }
+@media (max-width: 900px) {
+.wx, .bm, .cx { grid-template-columns: 1fr; }
+.ck-grid { grid-template-columns: repeat(2, 1fr); }
+.tl::before { left: 22px; }
+.tl-item, .tl-item:nth-child(even) { width: 100%; margin-left: 0; padding: 0 0 26px 62px; }
+.tl-item .node, .tl-item:nth-child(even) .node { left: 0; right: auto; }
+}
+@media (max-width: 560px) {
+.wx, .bm { padding: 20px 16px; }
+.ck-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+.wsvg, .hot::after, .watch-g.buzz, .wscr.on .beat, .wscr.on .ecg, .info-card { animation: none; }
+.ring-p, .sbar, .nbub, .mbar i { transition-duration: .01s; }
+}
+</style>
+<link rel="stylesheet" href="css/tr-theme.css">
+<link rel="stylesheet" href="css/tr-pages.css">
+</head>
+<body data-page="wearables">
+
+
+<div class="topbar"><b>เว็บไซต์โครงงานเพื่อการศึกษา</b> · ข้อมูลและราคาสินค้าเป็นราคาอ้างอิง ไม่มีการขายสินค้าจริง</div>
+<header class="site-header">
+  <div class="hd-main">
+    <button class="hd-burger" id="hdBurger" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="hdNav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="hd-logo" href="menu.html" aria-label="TR · กลับหน้าหลัก">
+      <span class="logo-tile"><img src="images/LOGO.png" alt="TR" onerror="this.style.display='none'"></span>
+      <span class="logo-text"><b>TR Tech Guide</b><small>แนะนำสินค้าไอที</small></span>
+    </a>
+    <form class="hd-search" id="hdSearch" role="search" autocomplete="off">
+      <input type="search" placeholder="ค้นหาหน้าสินค้า เช่น RAM, การ์ดจอ, สมาร์ทโฟน" aria-label="ค้นหาหน้าสินค้า">
+      <button type="submit" aria-label="ค้นหา"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <ul class="sugg" role="listbox"></ul>
+    </form>
+    <div class="hd-actions">
+      <span class="hd-user" id="hdUser"></span>
+      <a class="hd-link" href="menu.html#about">เกี่ยวกับเว็บไซต์</a>
+      <a class="hd-link hd-exit" href="index.html" data-nav>ออกจากเว็บ</a>
+    </div>
+  </div>
+  <nav class="hd-nav" id="hdNav" aria-label="เมนูหลัก">
+    <ul>
+      <li><a class="top" href="menu.html">หน้าหลัก</a></li>
+      <li class="has-dd"><a class="top" href="computer.html">COMPUTER <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd wide">
+          <a href="ram.html"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="9" rx="1.8"/><path d="M6 8.5v3M10 8.5v3M14 8.5v3M18 8.5v3M5 14.5v3.5M8.5 14.5v3.5M12 14.5v3.5M15.5 14.5v3.5M19 14.5v3.5"/></svg></i><span>RAM<small>หน่วยความจำชั่วคราว</small></span></a>
+          <a href="cpu.html"><i><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></i><span>CPU<small>สมองของคอมพิวเตอร์</small></span></a>
+          <a href="pc-storage.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.2"/><circle cx="16.5" cy="12" r="1.3"/><path d="M6.5 10h5M6.5 14h3"/></svg></i><span>STORAGE<small>ที่เก็บข้อมูล HDD, SSD</small></span></a>
+          <a href="psu.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="3.4"/><path d="M16 9.5h2.5M16 12h2.5M16 14.5h2.5"/></svg></i><span>POWER SUPPLY<small>แหล่งจ่ายไฟ</small></span></a>
+          <a href="mainboard.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6.5" y="6.5" width="5" height="5" rx="1"/><path d="M14.5 7h3M14.5 10h3M6.5 15h11M6.5 18h6"/></svg></i><span>MAINBOARD<small>แผงวงจรหลัก</small></span></a>
+          <a href="gpu.html"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="9" rx="1.8"/><circle cx="8.5" cy="11" r="2.6"/><circle cx="15.5" cy="11" r="2.6"/><path d="M5 15.5v3M9 15.5v3"/></svg></i><span>GPU<small>การ์ดแสดงผล</small></span></a>
+          <a class="all" href="computer.html">ดูหมวด COMPUTER ทั้งหมด →</a>
+        </div></li>
+      <li class="has-dd"><a class="top" href="mobile.html" aria-current="page">อุปกรณ์เคลื่อนที่ <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd">
+          <a href="smartphone.html"><i><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><span>สมาร์ทโฟน<small>iPhone, Samsung Galaxy</small></span></a>
+          <a href="tablet.html"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="2.5"/><path d="M11 18h2"/></svg></i><span>แท็บเล็ต<small>iPad, Galaxy Tab</small></span></a>
+          <a href="laptop.html"><i><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.6"/><path d="M2.5 18.5h19l-1.5-3.5H4z"/></svg></i><span>แล็ปท็อป<small>MacBook, Dell, ASUS</small></span></a>
+          <a href="wearables.html"><i><svg viewBox="0 0 24 24"><rect x="7.5" y="7" width="9" height="10" rx="2.5"/><path d="M9.5 7l.7-3.5h3.6l.7 3.5M9.5 17l.7 3.5h3.6l.7-3.5M12 10v2.2l1.4.8"/></svg></i><span>อุปกรณ์สวมใส่<small>Apple Watch, Mi Band</small></span></a>
+          <a class="all" href="mobile.html">ดูอุปกรณ์เคลื่อนที่ทั้งหมด →</a>
+        </div></li>
+      <li class="has-dd"><a class="top" href="storage.html">Storage <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd">
+          <a href="flashdrive.html"><i><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx=".8"/><rect x="7" y="7.5" width="10" height="14" rx="2.4"/><circle cx="12" cy="17.8" r="1"/></svg></i><span>Flash Drive<small>แฟลชไดรฟ์ USB</small></span></a>
+          <a href="sdcard.html"><i><svg viewBox="0 0 24 24"><path d="M6.5 2.5h8.5l3.5 3.5v14a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 20V3.5a1 1 0 0 1 1-1z"/><path d="M8.5 5.5v3M11 5.5v3M13.5 5.5v3"/></svg></i><span>SD Card<small>การ์ดหน่วยความจำ</small></span></a>
+          <a class="all" href="storage.html">ดู Storage ทั้งหมด →</a>
+        </div></li>
+    </ul>
+  </nav>
+</header>
+<div class="crumbs">
+  <div class="crumbs-in">
+    <nav aria-label="เส้นทางหน้า"><ol>
+        <li><a href="menu.html">หน้าหลัก</a></li>
+        <li><a href="mobile.html">อุปกรณ์เคลื่อนที่</a></li>
+        <li aria-current="page">อุปกรณ์สวมใส่</li>
+    </ol></nav>
+    <a class="btn white" id="back" href="mobile.html">← กลับ</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="title">
+      <h1>อุปกรณ์สวมใส่</h1>
+      <p>Wearables</p>
+    </section>
+
+    <section class="neon panel reveal" style="margin-top: 14px">
+      <h2>อุปกรณ์สวมใส่ คืออะไร</h2>
+      <p><b>อุปกรณ์สวมใส่ (Wearables)</b> คือ อุปกรณ์อิเล็กทรอนิกส์ที่สวมติดร่างกาย เช่น ที่ข้อมือ นิ้ว หู หรือศีรษะ มักเชื่อมต่อกับสมาร์ทโฟน ใช้ติดตามสุขภาพและการออกกำลังกาย ดูการแจ้งเตือนอย่างรวดเร็ว ฟังเพลง และบันทึกข้อมูลต่างๆ ได้ตลอดวัน</p>
+      <div class="tags"><span>ติดตามสุขภาพ</span><span>ออกกำลังกาย</span><span>แจ้งเตือนรวดเร็ว</span><span>เชื่อมต่อมือถือ</span><span>แบตเตอรี่ในตัว</span></div>
+    </section>
+
+    <!-- 1) นาฬิกาอัจฉริยะ -->
+    <div class="sec-head reveal">
+      <h2>สำรวจนาฬิกาอัจฉริยะ</h2>
+      <p>กดปุ่มด้านข้างนาฬิกา หรือเลือกจากรายการ เพื่อสลับหน้าจอ</p>
+    </div>
+    <section class="neon panel wx reveal">
+      <div>
+        <div class="wstage"><svg class="wsvg" viewBox="0 0 300 440" role="img" aria-label="ภาพนาฬิกาอัจฉริยะที่เปลี่ยนหน้าจอได้">
+            <defs>
+              <linearGradient id="wBand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6ebe"/><stop offset="1" stop-color="#a8327a"/></linearGradient>
+              <clipPath id="wClip"><rect x="78" y="118" width="144" height="174" rx="36"/></clipPath>
+            </defs>
+            <g class="watch-g" id="watchG">
+              <rect x="105" y="6" width="90" height="120" rx="22" fill="url(#wBand)"/>
+              <rect x="105" y="296" width="90" height="138" rx="22" fill="url(#wBand)"/>
+              <g stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linecap="round"><path d="M122 330H178M122 348H178M122 366H178M122 384H178"/></g>
+              <rect x="65" y="105" width="170" height="200" rx="48" fill="#1d2468" stroke="#ffb3dc" stroke-width="5"/>
+              <rect x="78" y="118" width="144" height="174" rx="36" fill="#05060f"/>
+              <g clip-path="url(#wClip)" font-family="Mitr, Tahoma, sans-serif" text-anchor="middle">
+
+                <!-- หน้าปัด -->
+                <g class="wscr on" data-s="time">
+                  <text id="wTime" x="150" y="208" font-size="46" fill="#fff">10:09</text>
+                  <text id="wDate" x="150" y="238" font-size="13" fill="#ffb3dc">วันนี้</text>
+                  <text x="150" y="152" font-size="12" fill="#8fa3ff">แบตเตอรี่ 82%</text>
+                  <g fill="#ff6ebe"><circle cx="132" cy="268" r="5"/><circle cx="150" cy="268" r="5" fill="#4ade80"/><circle cx="168" cy="268" r="5" fill="#46aaff"/></g>
+                </g>
+
+                <!-- ชีพจร -->
+                <g class="wscr" data-s="heart">
+                  <path class="beat" d="M150 184 C124 164 124 140 142 140 C148 140 150 146 150 148 C150 146 152 140 158 140 C176 140 176 164 150 184Z" fill="#ff3b5c"/>
+                  <text id="wBpm" x="150" y="228" font-size="40" fill="#fff">72</text>
+                  <text x="150" y="246" font-size="12" fill="#ffb3dc">BPM</text>
+                  <path class="ecg" pathLength="1" d="M88 270 H108 L115 254 L123 284 L131 260 L137 270 H160 L167 254 L175 284 L183 260 L189 270 H212" fill="none" stroke="#ff3b5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- ก้าว -->
+                <g class="wscr" data-s="steps">
+                  <circle cx="150" cy="200" r="48" fill="none" stroke="rgba(255,110,190,.2)" stroke-width="12"/>
+                  <circle class="ring-p" cx="150" cy="200" r="48" fill="none" stroke="#ff6ebe" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6" transform="rotate(-90 150 200)"/>
+                  <text x="150" y="206" font-size="26" fill="#fff">7,240</text>
+                  <text x="150" y="226" font-size="12" fill="#ffb3dc">ก้าว</text>
+                  <text x="150" y="268" font-size="12" fill="#8fa3ff">เป้าหมาย 10,000</text>
+                </g>
+
+                <!-- การนอน -->
+                <g class="wscr" data-s="sleep">
+                  <text x="150" y="150" font-size="13" fill="#8fa3ff">การนอนเมื่อคืน</text>
+                  <g>
+                    <rect class="sbar" x="94"  y="204" width="11" height="44" rx="4" fill="#b9b6ff"/>
+                    <rect class="sbar" x="108" y="188" width="11" height="60" rx="4" fill="#6f6bff"/>
+                    <rect class="sbar" x="122" y="170" width="11" height="78" rx="4" fill="#6f6bff"/>
+                    <rect class="sbar" x="136" y="196" width="11" height="52" rx="4" fill="#b9b6ff"/>
+                    <rect class="sbar" x="150" y="166" width="11" height="82" rx="4" fill="#6f6bff"/>
+                    <rect class="sbar" x="164" y="184" width="11" height="64" rx="4" fill="#b9b6ff"/>
+                    <rect class="sbar" x="178" y="208" width="11" height="40" rx="4" fill="#b9b6ff"/>
+                    <rect class="sbar" x="192" y="192" width="11" height="56" rx="4" fill="#6f6bff"/>
+                  </g>
+                  <text x="150" y="278" font-size="16" fill="#fff">7 ชม. 20 นาที</text>
+                </g>
+
+                <!-- แจ้งเตือน -->
+                <g class="wscr" data-s="notify">
+                  <g class="nbub">
+                    <rect x="90" y="152" width="120" height="104" rx="18" fill="#1c2250"/>
+                    <circle cx="112" cy="176" r="11" fill="#ff6ebe"/>
+                    <text x="148" y="181" font-size="14" fill="#fff">เพื่อน</text>
+                    <text x="150" y="212" font-size="12" fill="#cfe0ff">เจอกันที่โรงเรียนนะ!</text>
+                    <rect x="106" y="226" width="88" height="22" rx="11" fill="#ff6ebe"/>
+                    <text x="150" y="241" font-size="12" fill="#1b2155">ตอบกลับ</text>
+                  </g>
+                </g>
+              </g>
+              <g class="crown-btn" id="crownBtn" tabindex="0" role="button" aria-label="หมุนปุ่มข้างเรือนเวลาเพื่อเปลี่ยนหน้าจอ">
+                <rect class="hit" x="226" y="150" width="46" height="120" fill="transparent"/>
+                <rect x="235" y="168" width="13" height="42" rx="5" fill="#ffb3dc"/>
+                <rect x="235" y="222" width="10" height="30" rx="4" fill="#ffb3dc" opacity=".7"/>
+              </g>
+            </g>
+          </svg></div>
+        <p class="hintx">กดที่ปุ่มข้างเรือนเวลาเพื่อเปลี่ยนหน้าจอ</p>
+      </div>
+      <div>
+        <div class="row" id="wtabs" role="tablist">
+          <button class="pill on" type="button" data-s="time">หน้าปัด</button>
+          <button class="pill" type="button" data-s="heart">ชีพจร</button>
+          <button class="pill" type="button" data-s="steps">ก้าว</button>
+          <button class="pill" type="button" data-s="sleep">การนอน</button>
+          <button class="pill" type="button" data-s="notify">แจ้งเตือน</button>
+        </div>
+        <div class="info-card" id="wInfo" aria-live="polite">
+          <h3 id="wTitle"></h3>
+          <p id="wText"></p>
+          <div class="tags" id="wTags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) แผนที่ร่างกาย -->
+    <div class="sec-head reveal">
+      <h2>อุปกรณ์สวมใส่มีอะไรบ้าง</h2>
+      <p>กดจุดเรืองแสงบนร่างกาย เพื่อดูอุปกรณ์ที่สวมใส่ตำแหน่งนั้น</p>
+    </div>
+    <section class="neon panel bm reveal">
+      <div class="bm-stage" id="bmStage">
+        <svg viewBox="0 0 240 420" role="img" aria-label="ร่างกายคนพร้อมจุดที่สวมอุปกรณ์">
+          <g fill="rgba(255,110,190,.1)" stroke="rgba(255,179,220,.9)" stroke-width="3" stroke-linejoin="round">
+            <circle cx="120" cy="52" r="30"/>
+            <rect x="106" y="80" width="28" height="22" rx="8"/>
+            <rect x="66" y="96" width="108" height="172" rx="42"/>
+            <rect x="32" y="104" width="30" height="160" rx="15"/>
+            <rect x="178" y="104" width="30" height="160" rx="15"/>
+            <rect x="74" y="262" width="40" height="140" rx="18"/>
+            <rect x="126" y="262" width="40" height="140" rx="18"/>
+          </g>
+        </svg>
+        <button class="hot" type="button" data-d="glasses" style="left: 50%; top: 11%" aria-label="แว่นอัจฉริยะ">1</button>
+        <button class="hot" type="button" data-d="ear" style="left: 67%; top: 18%" aria-label="หูฟัง">2</button>
+        <button class="hot on" type="button" data-d="wrist" style="left: 80.5%; top: 51%" aria-label="ข้อมือ">3</button>
+        <button class="hot" type="button" data-d="ring" style="left: 80.5%; top: 63%" aria-label="นิ้วมือ">4</button>
+      </div>
+      <div>
+        <div class="row" id="devTabs">
+          <button class="pill" type="button" data-d="glasses">1 แว่น / VR</button>
+          <button class="pill" type="button" data-d="ear">2 หูฟัง</button>
+          <button class="pill on" type="button" data-d="wrist">3 ข้อมือ</button>
+          <button class="pill" type="button" data-d="ring">4 แหวน</button>
+        </div>
+        <div class="info-card" id="devInfo" aria-live="polite">
+          <h3 id="dvTitle"></h3>
+          <p id="dvText"></p>
+          <ul class="dev-list" id="dvList"></ul>
+          <div class="tags" id="dvTags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) สมาร์ทวอทช์ vs สายรัดข้อมือ -->
+    <div class="sec-head reveal">
+      <h2>สมาร์ทวอทช์หรือสายรัดข้อมือ</h2>
+      <p>ลากแถบตามสิ่งที่คุณให้ความสำคัญ แล้วดูว่าแบบไหนเหมาะกว่า</p>
+    </div>
+    <section class="neon panel reveal">
+      <div class="cx">
+        <article class="cx-card" id="cxBand" style="--c: 22, 163, 74">
+          <h3>สายรัดข้อมือ <small>Smart Band เช่น Mi Band</small></h3>
+          <div class="cx-m">
+            <div><span>แบตเตอรี่</span><div class="mbar"><i data-v="92"></i></div></div>
+            <div><span>ความประหยัด</span><div class="mbar"><i data-v="90"></i></div></div>
+            <div><span>ฟีเจอร์</span><div class="mbar"><i data-v="42"></i></div></div>
+            <div><span>หน้าจอ</span><div class="mbar"><i data-v="35"></i></div></div>
+          </div>
+        </article>
+        <article class="cx-card" id="cxWatch" style="--c: 219, 39, 119">
+          <h3>สมาร์ทวอทช์ <small>Smartwatch เช่น Apple Watch, Galaxy Watch</small></h3>
+          <div class="cx-m">
+            <div><span>แบตเตอรี่</span><div class="mbar"><i data-v="50"></i></div></div>
+            <div><span>ความประหยัด</span><div class="mbar"><i data-v="42"></i></div></div>
+            <div><span>ฟีเจอร์</span><div class="mbar"><i data-v="92"></i></div></div>
+            <div><span>หน้าจอ</span><div class="mbar"><i data-v="88"></i></div></div>
+          </div>
+        </article>
+      </div>
+      <div class="slider-wrap">
+        <div class="slider-labels"><span>เน้นแบตอึด / ราคาประหยัด</span><span>เน้นฟีเจอร์ครบ / จอใหญ่</span></div>
+        <input class="wslider" id="wslider" type="range" min="0" max="100" step="1" value="50" aria-label="สิ่งที่ให้ความสำคัญ">
+      </div>
+      <div class="pickx" id="pickx" aria-live="polite"></div>
+    </section>
+
+    <!-- 4) เช็กลิสต์ -->
+    <div class="sec-head reveal">
+      <h2>เช็กลิสต์ก่อนซื้อ</h2>
+      <p>กดที่การ์ดเมื่อคุณตรวจเรื่องนั้นแล้ว วงกลมจะเต็มเมื่อตรวจครบ</p>
+    </div>
+    <section class="neon panel reveal">
+      <div class="ck-top">
+        <div class="ck-ring"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="38"/><circle class="fg" id="ckFg" cx="46" cy="46" r="38"/></svg><b id="ckNum">0/6</b></div>
+        <div class="ck-msg" id="ckMsg"></div>
+      </div>
+      <div class="ck-grid" id="ckGrid">
+        <button class="chk" type="button" role="checkbox" aria-checked="false"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h4>เข้ากันได้กับมือถือ</h4><p>Apple Watch ใช้กับ iPhone เท่านั้น ส่วนนาฬิกาจากแบรนด์ Android มักใช้กับมือถือ Android สายรัดข้อมือหลายรุ่นใช้ได้ทั้งสองระบบผ่านแอป ควรเช็กรุ่นที่รองรับก่อนซื้อ</p></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h4>แบตเตอรี่</h4><p>สายรัดข้อมือมักใช้ได้เป็นสัปดาห์ ส่วนสมาร์ทวอทช์จอใหญ่มักใช้ได้ราว 1–3 วัน ขึ้นกับรุ่นและการใช้งาน ถ้าไม่อยากชาร์จบ่อยให้ดูข้อนี้ให้ดี</p></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h4>เซนเซอร์สุขภาพ</h4><p>ชีพจร ออกซิเจนในเลือด การนอน และบางรุ่นมี ECG ข้อมูลเหล่านี้ใช้ประกอบการดูแลสุขภาพเบื้องต้นเท่านั้น ไม่ใช่เครื่องมือวินิจฉัยโรค</p></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h4>การกันน้ำ</h4><p>ดูมาตรฐาน เช่น 5ATM หรือ IP68 เพื่อรู้ว่าใส่อาบน้ำ โดนฝน หรือว่ายน้ำได้แค่ไหน</p></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h4>GPS ในตัว</h4><p>ถ้าชอบวิ่งหรือปั่นจักรยาน ควรมี GPS ในตัว เพื่อบันทึกเส้นทางได้โดยไม่ต้องพกมือถือ</p></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h4>ขนาดและสาย</h4><p>เลือกขนาดที่พอดีข้อมือ สายไม่ระคายผิว เปลี่ยนสายได้ และหน้าจอไม่ใหญ่เกินข้อมือจนใส่ไม่สบาย</p></button>
+      </div>
+    </section>
+
+    <!-- 5) ไทม์ไลน์แนะนำสินค้า -->
+    <div class="sec-head reveal">
+      <h2>การแนะนำสินค้า</h2>
+      <p>เส้นทางเลือกอุปกรณ์สวมใส่ 3 ระดับ จากงบน้อยไปมาก</p>
+    </div>
+    <div class="tl reveal">
+      <div class="tl-item" style="--tc: 22, 163, 74">
+        <span class="node">1</span>
+        <article class="neon tl-card">
+          <span class="tg">ระดับ 1 · งบน้อย</span>
+          <strong>ไม่เกิน ~3,000 บาท</strong>
+          <small>งบประมาณโดยประมาณ</small>
+          <h4>ตัวอย่างซีรีส์ที่น่าสนใจ</h4>
+          <div class="tags"><span>Xiaomi Smart Band (Mi Band)</span><span>Amazfit Band</span><span>Huawei Band</span></div>
+          <h4>จุดเด่น</h4>
+          <ul><li>จอเล็ก ราคาประหยัด</li><li>แบตเตอรี่ใช้ได้เป็นสัปดาห์</li><li>ชีพจร นับก้าว และการนอน</li></ul>
+          <p>เหมาะกับคนที่เริ่มต้นดูแลสุขภาพ นับก้าว ดูการแจ้งเตือน และไม่อยากชาร์จบ่อย</p>
+        </article>
+      </div>
+      <div class="tl-item" style="--tc: 37, 99, 235">
+        <span class="node">2</span>
+        <article class="neon tl-card">
+          <span class="tg">ระดับ 2 · งบปานกลาง</span>
+          <strong>~3,000–10,000 บาท</strong>
+          <small>งบประมาณโดยประมาณ</small>
+          <h4>ตัวอย่างซีรีส์ที่น่าสนใจ</h4>
+          <div class="tags"><span>Amazfit (Bip / GTS)</span><span>Xiaomi / Redmi Watch</span><span>Galaxy Watch (รุ่นเริ่มต้น)</span><span>Apple Watch SE</span></div>
+          <h4>จุดเด่น</h4>
+          <ul><li>จอใหญ่ สว่าง ใช้งานแอปได้</li><li>มี GPS ในตัวในหลายรุ่น</li><li>ตอบแจ้งเตือนหรือโทรผ่านนาฬิกาได้ (บางรุ่น)</li></ul>
+          <p>เหมาะกับคนที่อยากได้นาฬิกาจอใหญ่ ใช้ตอบข้อความ และออกกำลังกายเป็นประจำ</p>
+        </article>
+      </div>
+      <div class="tl-item" style="--tc: 124, 58, 237">
+        <span class="node">3</span>
+        <article class="neon tl-card">
+          <span class="tg">ระดับ 3 · งบสูง</span>
+          <strong>~10,000 บาทขึ้นไป</strong>
+          <small>งบประมาณโดยประมาณ</small>
+          <h4>ตัวอย่างซีรีส์ที่น่าสนใจ</h4>
+          <div class="tags"><span>Apple Watch (Series / Ultra)</span><span>Galaxy Watch (รุ่นท็อป)</span><span>Garmin</span></div>
+          <h4>จุดเด่น</h4>
+          <ul><li>เซนเซอร์สุขภาพครบ (เช่น ECG ในบางรุ่น)</li><li>GPS แม่นยำ วัสดุทนทาน กันน้ำสูง</li><li>ฟีเจอร์กีฬาและวิเคราะห์การฝึกขั้นสูง</li></ul>
+          <p>เหมาะกับคนออกกำลังกายจริงจัง ต้องการข้อมูลละเอียด และใช้งานกลางแจ้งหนักๆ</p>
+        </article>
+      </div>
+    </div>
+    <p class="prod-note reveal">งบประมาณและซีรีส์ข้างต้นเป็นแนวทางทั่วไป ไม่ใช่ราคาจริงของรุ่นใดรุ่นหนึ่ง ราคาเปลี่ยนตามช่วงเวลาและโปรโมชัน ควรตรวจสอบราคาล่าสุดก่อนซื้อ ข้อมูลสุขภาพจากอุปกรณ์ใช้ประกอบการดูแลตัวเองเท่านั้น หากมีอาการผิดปกติควรปรึกษาแพทย์</p>
+
+    <section class="neon summary reveal" style="margin: 22px 0 70px">
+      <b>สรุป:</b> อุปกรณ์สวมใส่ช่วยติดตามสุขภาพ การออกกำลังกาย และการแจ้งเตือนได้ตลอดวัน การเลือกซื้อควรดูจากการใช้งานจริง ความเข้ากันได้กับมือถือ แบตเตอรี่ เซนเซอร์ที่จำเป็น และงบประมาณ ไม่จำเป็นต้องซื้อรุ่นแพงที่สุดเสมอไป
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="ft-top"><div class="ft-top-in">
+    <p>เว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ<small>รวมอุปกรณ์ไอที พร้อมคำแนะนำการเลือกซื้อให้เหมาะกับการใช้งาน</small></p>
+    <button class="btn light" id="toTop" type="button">↑ กลับขึ้นด้านบน</button>
+  </div></div>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <span class="logo-tile"><img src="images/LOGO.png" alt="TR" onerror="this.style.display='none'"></span>
+      <p>เว็บไซต์โครงงานเพื่อการศึกษา แนะนำว่าสินค้าไอทีแต่ละประเภทคืออะไร ทำหน้าที่อะไร มีตัวอย่างสินค้า และแนวทางการเลือกซื้อ ไม่มีการขายสินค้าจริง</p>
+    </div>
+    <div>
+      <h4>COMPUTER</h4>
+      <ul>
+          <li><a href="ram.html">RAM</a></li>
+          <li><a href="cpu.html">CPU</a></li>
+          <li><a href="pc-storage.html">STORAGE</a></li>
+          <li><a href="psu.html">POWER SUPPLY</a></li>
+          <li><a href="mainboard.html">MAINBOARD</a></li>
+          <li><a href="gpu.html">GPU</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>อุปกรณ์เคลื่อนที่ และ Storage</h4>
+      <ul>
+          <li><a href="smartphone.html">สมาร์ทโฟน</a></li>
+          <li><a href="tablet.html">แท็บเล็ต</a></li>
+          <li><a href="laptop.html">แล็ปท็อป</a></li>
+          <li><a href="wearables.html">อุปกรณ์สวมใส่</a></li>
+          <li><a href="flashdrive.html">Flash Drive</a></li>
+          <li><a href="sdcard.html">SD Card</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ผู้จัดทำโครงงาน</h4>
+      <ul class="ft-team">
+        <li>นายธีรัช พวงดอกไม้</li>
+        <li>นายกฤตมุข น้ำเงิน</li>
+        <li>นายภัทรสกล แสนพรม</li>
+        <li>นายพงศกร ศรีจันทร์แก้ว</li>
+      </ul>
+      <p class="ft-note">ข้อมูลสินค้าใช้เพื่อประกอบการแนะนำเท่านั้น ราคาเป็นราคาอ้างอิงในช่วงที่จัดทำเว็บไซต์</p>
+    </div>
+  </div>
+  <div class="ft-bottom"><div class="ft-bottom-in">
+    <span>© โครงงานเว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ</span>
+    <span>จัดทำเพื่อการศึกษาเท่านั้น</span>
+  </div></div>
+</footer>
+
+<div class="fade" id="fade"></div>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ===== เปลี่ยนหน้าแบบ fade ===== */
+  var fade = document.getElementById("fade");
+  requestAnimationFrame(function () { requestAnimationFrame(function () { fade.classList.add("off"); }); });
+  function go(url) {
+    fade.classList.remove("off");
+    setTimeout(function () { window.location.href = url; }, 450);
+  }
+
+  /* ===== ปุ่มกลับ: เอฟเฟกต์กดแล้วย้อนกลับไปหน้า COMPUTER ===== */
+  var back = document.getElementById("back");
+  back.addEventListener("click", function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    var r = back.getBoundingClientRect();
+    var ring = document.createElement("div");
+    ring.className = "ripple";
+    ring.style.width = ring.style.height = "140px";
+    ring.style.left = (r.left + r.width / 2) + "px";
+    ring.style.top = (r.top + r.height / 2) + "px";
+    document.body.appendChild(ring);
+    back.classList.add("pressed");
+    setTimeout(function () { go("mobile.html"); }, 150);
+  });
+
+  /* ===== เลื่อนลงแล้วแผงข้อมูลค่อยๆ โผล่ ===== */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+<script>
+/* ===== หน้าอุปกรณ์สวมใส่ ===== */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function clearAnim(el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
+  function fillTags(box, arr) { box.textContent = ""; arr.forEach(function (t) { var sp = document.createElement("span"); sp.textContent = t; box.appendChild(sp); }); }
+
+  /* ---- 1) นาฬิกา ---- */
+  var screens = {
+    time:   { t: "หน้าปัด", d: "แสดงเวลาและข้อมูลสำคัญบนหน้าจอเดียว ปรับเปลี่ยนหน้าปัดได้ตามชอบ และหลายรุ่นมีโหมดยกข้อมือเพื่อดู (Raise to wake) ช่วยประหยัดแบตเตอรี่", tags: ["หน้าปัด", "Always-on display", "Raise to wake"] },
+    heart:  { t: "ชีพจร", d: "ใช้เซนเซอร์แสงที่ด้านหลังเรือนเวลาวัดการไหลเวียนของเลือดเพื่อคำนวณชีพจร (เทคนิค PPG) บางรุ่นวัดออกซิเจนในเลือด (SpO₂) และคลื่นไฟฟ้าหัวใจ (ECG) ได้ ข้อมูลใช้ดูแลสุขภาพเบื้องต้นเท่านั้น ไม่ใช่เครื่องมือวินิจฉัยโรค", tags: ["PPG", "SpO₂", "ECG (บางรุ่น)"] },
+    steps:  { t: "ก้าวและการออกกำลังกาย", d: "ใช้เซนเซอร์วัดการเคลื่อนไหว (Accelerometer และ Gyroscope) นับก้าวและประเมินการออกกำลังกาย ตั้งเป้าหมายรายวัน เช่น 10,000 ก้าวได้ และบางรุ่นมี GPS บันทึกเส้นทางวิ่ง", tags: ["Accelerometer", "Gyroscope", "GPS (บางรุ่น)"] },
+    sleep:  { t: "การนอน", d: "ประเมินเวลานอนและระดับการนอน (หลับตื้น หลับลึก) จากการเคลื่อนไหวและชีพจรขณะหลับ ช่วยให้รู้พฤติกรรมการนอนของตัวเอง ค่าที่ได้เป็นการประเมินโดยประมาณ", tags: ["การเคลื่อนไหว", "ชีพจร", "รายงานการนอน"] },
+    notify: { t: "การแจ้งเตือน", d: "รับการแจ้งเตือนจากสมาร์ทโฟนผ่านบลูทูธ เช่น ข้อความ สายเรียกเข้า และแอปต่างๆ พร้อมสั่นเตือนที่ข้อมือ ดูและตอบสั้นๆ ได้โดยไม่ต้องหยิบมือถือ", tags: ["Bluetooth", "สั่นเตือน", "เชื่อมต่อกับมือถือ"] }
+  };
+  var order = ["time", "heart", "steps", "sleep", "notify"];
+  var cur = "time", bpmTimer = null, bpm = 72;
+  var wscrs = document.querySelectorAll(".wscr"), wtabs = document.querySelectorAll("#wtabs .pill");
+  function tickBpm() {
+    bpm += Math.round((Math.random() - 0.5) * 6);
+    bpm = Math.max(64, Math.min(82, bpm));
+    $("wBpm").textContent = bpm;
+  }
+  function setScreen(k) {
+    cur = k;
+    wscrs.forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-s") === k); });
+    wtabs.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-s") === k); });
+    $("wTitle").textContent = screens[k].t; $("wText").textContent = screens[k].d; fillTags($("wTags"), screens[k].tags);
+    clearAnim($("wInfo"));
+    clearInterval(bpmTimer);
+    if (k === "heart" && !reduce) bpmTimer = setInterval(tickBpm, 1000);
+    var wg = $("watchG"); wg.classList.remove("buzz");
+    if (k === "notify" && !reduce) { void wg.getBoundingClientRect(); wg.classList.add("buzz"); }
+  }
+  wtabs.forEach(function (b) { b.addEventListener("click", function () { setScreen(b.getAttribute("data-s")); }); });
+  function nextScreen() { setScreen(order[(order.indexOf(cur) + 1) % order.length]); }
+  var crown = $("crownBtn");
+  crown.addEventListener("click", nextScreen);
+  crown.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nextScreen(); } });
+  function updateClock() {
+    var d = new Date();
+    $("wTime").textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+    try { $("wDate").textContent = d.toLocaleDateString("th-TH", { weekday: "short", day: "numeric", month: "short" }); } catch (e) {}
+  }
+  updateClock(); setInterval(updateClock, 15000);
+  setScreen("time");
+
+  /* ---- 2) แผนที่ร่างกาย ---- */
+  var devs = {
+    glasses: { t: "แว่นอัจฉริยะ / แว่น VR-AR", d: "แว่นที่แสดงภาพซ้อนทับโลกจริง (AR) หรือพาเข้าสู่โลกเสมือน (VR) บางรุ่นถ่ายภาพ ฟังเพลง และสั่งงานด้วยเสียงได้", list: ["ดูหนัง เล่นเกม และเรียนรู้ในโลกเสมือน", "ซ้อนข้อมูลหรือภาพบนโลกจริง", "ส่วนใหญ่ยังราคาสูงและเหมาะกับคนที่สนใจเทคโนโลยีใหม่ๆ"], tags: ["Meta Quest", "Apple Vision Pro", "แว่นอัจฉริยะ"] },
+    ear:     { t: "หูฟังไร้สาย", d: "หูฟังที่เชื่อมต่อมือถือผ่านบลูทูธ ฟังเพลง คุยโทรศัพท์ และสั่งงานด้วยเสียงได้ บางรุ่นตัดเสียงรบกวน (ANC) และมีเซนเซอร์ตรวจจับการสวมใส่", list: ["ฟังเพลงและคุยโทรศัพท์แบบไร้สาย", "รุ่นที่ตัดเสียงรบกวนเหมาะกับเดินทางและเรียน", "ควรดูอายุแบตเตอรี่ของหูฟังและกล่องชาร์จ"], tags: ["AirPods", "Galaxy Buds", "หูฟัง True Wireless"] },
+    wrist:   { t: "ข้อมือ: สมาร์ทวอทช์และสายรัดข้อมือ", d: "อุปกรณ์สวมใส่ที่นิยมที่สุด ใช้ติดตามชีพจร การออกกำลังกาย การนอน และดูการแจ้งเตือนจากมือถือ มีทั้งแบบสมาร์ทวอทช์จอใหญ่ และสายรัดข้อมือจอเล็กที่แบตเตอรี่อึด", list: ["ติดตามสุขภาพและการออกกำลังกาย", "ดูการแจ้งเตือนโดยไม่ต้องหยิบมือถือ", "เลือกได้ตั้งแต่รุ่นราคาประหยัดถึงรุ่นระดับสูง"], tags: ["Apple Watch", "Galaxy Watch", "Mi Band"] },
+    ring:    { t: "แหวนอัจฉริยะ (Smart Ring)", d: "แหวนขนาดเล็กเบาที่ใส่ที่นิ้ว ใช้ติดตามการนอน ชีพจร และกิจกรรมในแต่ละวัน เด่นเรื่องใส่สบายตอนนอน ไม่มีหน้าจอ จึงดูข้อมูลผ่านแอปในมือถือ", list: ["เล็ก เบา ใส่นอนได้สบาย", "เน้นสุขภาพและการนอนมากกว่าการแจ้งเตือน", "ไม่มีหน้าจอ ต้องดูข้อมูลผ่านแอป"], tags: ["Oura", "Samsung Galaxy Ring"] }
+  };
+  var hots = document.querySelectorAll(".hot"), dTabs = document.querySelectorAll("#devTabs .pill");
+  function showDev(k) {
+    hots.forEach(function (h) { h.classList.toggle("on", h.getAttribute("data-d") === k); });
+    dTabs.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-d") === k); });
+    var o = devs[k];
+    $("dvTitle").textContent = o.t; $("dvText").textContent = o.d;
+    var ul = $("dvList"); ul.textContent = ""; o.list.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+    fillTags($("dvTags"), o.tags); clearAnim($("devInfo"));
+  }
+  hots.forEach(function (h) { h.addEventListener("click", function () { showDev(h.getAttribute("data-d")); }); });
+  dTabs.forEach(function (b) { b.addEventListener("click", function () { showDev(b.getAttribute("data-d")); }); });
+  showDev("wrist");
+
+  /* ---- 3) สมาร์ทวอทช์ vs สายรัดข้อมือ ---- */
+  var cxBars = document.querySelectorAll(".cx .mbar i");
+  setTimeout(function () { cxBars.forEach(function (i) { i.style.width = i.getAttribute("data-v") + "%"; }); }, 350);
+  var sl = $("wslider"), cardB = $("cxBand"), cardW = $("cxWatch"), pick = $("pickx");
+  function pickText(v) {
+    if (v < 35) return "<b>สายรัดข้อมือ (Smart Band)</b> น่าจะเหมาะกว่า แบตเตอรี่ใช้ได้เป็นสัปดาห์ ราคาประหยัด เหมาะกับการนับก้าว ดูชีพจร และดูการแจ้งเตือนเบื้องต้น";
+    if (v <= 65) return "<b>ได้ทั้งสองแบบ</b> ลองดูสมาร์ทวอทช์รุ่นเริ่มต้นหรือสายรัดข้อมือรุ่นท็อป ที่มีจอสวยขึ้นแต่แบตเตอรี่ยังใช้ได้หลายวัน";
+    return "<b>สมาร์ทวอทช์ (Smartwatch)</b> น่าจะเหมาะกว่า จอใหญ่ ใช้แอปและตอบแจ้งเตือนได้ มีฟีเจอร์สุขภาพและกีฬามากกว่า แต่ราคาสูงและต้องชาร์จบ่อยกว่า";
+  }
+  function updateCx() {
+    var v = parseInt(sl.value, 10);
+    var wB = 1 - v / 100, wW = v / 100;
+    cardB.style.transform = "scale(" + (0.96 + wB * 0.08).toFixed(3) + ")"; cardB.style.opacity = (0.6 + wB * 0.4).toFixed(2);
+    cardW.style.transform = "scale(" + (0.96 + wW * 0.08).toFixed(3) + ")"; cardW.style.opacity = (0.6 + wW * 0.4).toFixed(2);
+    pick.innerHTML = pickText(v);
+  }
+  sl.addEventListener("input", updateCx); updateCx();
+
+  /* ---- 4) เช็กลิสต์ ---- */
+  var chks = document.querySelectorAll(".chk"), fg = $("ckFg"), CIRC = 238.8;
+  function updateChk() {
+    var n = 0; chks.forEach(function (c) { if (c.getAttribute("aria-checked") === "true") n++; });
+    $("ckNum").textContent = n + "/6";
+    fg.style.strokeDashoffset = (CIRC * (1 - n / 6)).toFixed(1);
+    var msg = $("ckMsg"); msg.textContent = "";
+    var st = document.createElement("strong");
+    if (n === 0) { st.textContent = "เริ่มตรวจกันเลย"; msg.appendChild(st); msg.appendChild(document.createTextNode("กดที่การ์ดทีละข้อ เมื่อคุณตรวจเรื่องนั้นแล้ว")); }
+    else if (n < 6) { st.textContent = "ตรวจแล้ว " + n + " จาก 6 ข้อ"; msg.appendChild(st); msg.appendChild(document.createTextNode("เหลืออีก " + (6 - n) + " ข้อ ตรวจให้ครบก่อนตัดสินใจซื้อ")); }
+    else { st.textContent = "ตรวจครบแล้ว พร้อมเลือกซื้อ!"; msg.appendChild(st); msg.appendChild(document.createTextNode("ตอนนี้คุณรู้ว่าต้องดูอะไรบ้างก่อนซื้ออุปกรณ์สวมใส่")); }
+  }
+  chks.forEach(function (c) {
+    c.addEventListener("click", function () { c.setAttribute("aria-checked", c.getAttribute("aria-checked") === "true" ? "false" : "true"); updateChk(); });
+  });
+  updateChk();
+})();
+</script>
+<script src="js/tr-common.js"></script>
+</body>
+</html>

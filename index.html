@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ</title>
+<link rel="stylesheet" href="css/tr-theme.css">
+<link rel="stylesheet" href="css/tr-home.css">
+</head>
+<body data-page="index">
+
+<div class="topbar"><b>เว็บไซต์โครงงานเพื่อการศึกษา</b> · ข้อมูลและราคาสินค้าเป็นราคาอ้างอิง ไม่มีการขายสินค้าจริง</div>
+
+<main class="login">
+  <div class="login-art" aria-hidden="true">
+    <div class="art-in">
+      <span class="logo-tile big"><img src="images/LOGO.png" alt="" onerror="this.style.display='none'"></span>
+      <h2>TR Tech Guide</h2>
+      <p>รู้จักอุปกรณ์ไอที เปรียบเทียบ และเลือกซื้อให้เหมาะกับการใช้งานของคุณ</p>
+      <ul>
+        <li><i><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></i>COMPUTER</li>
+        <li><i><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i>อุปกรณ์เคลื่อนที่</li>
+        <li><i><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx=".8"/><rect x="7" y="7.5" width="10" height="14" rx="2.4"/><circle cx="12" cy="17.8" r="1"/></svg></i>Storage</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="login-panel">
+    <a class="logo" href="index.html" aria-label="หน้าแรก"><span class="logo-tile"><img src="images/LOGO.png" alt="LOGO" onerror="this.style.display='none'"></span></a>
+    <h1>เว็บไซต์การแนะนำสินค้า<br>ประเภทเทคโนโลยีสารสนเทศ</h1>
+    <p class="sub">ยินดีต้อนรับ ตั้งชื่อของคุณเพื่อเริ่มเลือกชมสินค้า</p>
+
+    <label class="field" for="name">
+      <span>ชื่อของคุณ</span>
+      <input id="name" type="text" maxlength="20" placeholder="พิมพ์ชื่อของคุณ" autocomplete="off" aria-label="ชื่อผู้ใช้">
+    </label>
+
+    <button id="go" class="go" type="button" disabled>เข้าสู่เว็บไซต์</button>
+    <p class="hint" id="hint">ใส่ชื่ออะไรก็ได้ แล้วปุ่มจะกดได้</p>
+  </section>
+</main>
+
+<div class="fade" id="fade"></div>
+
+<script>
+(function () {
+  // ====== ตั้งค่า ======
+  var NEXT_PAGE = "menu.html";   // หน้าถัดไป
+  var STORAGE_KEY = "username";
+
+  var input = document.getElementById("name");
+  var btn = document.getElementById("go");
+  var hint = document.getElementById("hint");
+  var fade = document.getElementById("fade");
+  var entering = false;
+
+  requestAnimationFrame(function () { requestAnimationFrame(function () { fade.classList.add("off"); }); });
+
+  function hasName() { return input.value.trim().length > 0; }
+
+  function updateState() {
+    var ok = hasName();
+    btn.disabled = !ok;
+    hint.textContent = ok ? "พร้อมแล้ว กดเข้าสู่เว็บไซต์ได้เลย" : "ใส่ชื่ออะไรก็ได้ แล้วปุ่มจะกดได้";
+  }
+  input.addEventListener("input", updateState);
+
+  function enter() {
+    if (entering || !hasName()) return;
+    entering = true;
+
+    var name = input.value.trim();
+    try { localStorage.setItem(STORAGE_KEY, name); } catch (e) {
+      try { sessionStorage.setItem(STORAGE_KEY, name); } catch (e2) {}
+    }
+
+    btn.classList.add("pressed");
+    btn.disabled = true;
+    fade.classList.remove("off");
+    setTimeout(function () { window.location.href = NEXT_PAGE; }, 350);
+  }
+
+  btn.addEventListener("click", enter);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") enter();
+  });
+
+  updateState();
+  input.focus();
+})();
+</script>
+</body>
+</html>

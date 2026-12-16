@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMPUTER | เว็บไซต์แนะนำสินค้าไอที</title>
+<style>
+* { box-sizing: border-box; margin: 0; }
+.hit { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 3px solid #fff; pointer-events: none; animation: hit .45s ease-out forwards; }
+@keyframes hit { to { transform: scale(4.2); opacity: 0; } }
+.ripple { position: fixed; z-index: 15; pointer-events: none; border-radius: 50%; border: 3px solid var(--line); transform: translate(-50%, -50%) scale(0); animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+</style>
+<link rel="stylesheet" href="css/tr-theme.css">
+<link rel="stylesheet" href="css/tr-pages.css">
+</head>
+<body data-page="computer">
+
+
+<div class="topbar"><b>เว็บไซต์โครงงานเพื่อการศึกษา</b> · ข้อมูลและราคาสินค้าเป็นราคาอ้างอิง ไม่มีการขายสินค้าจริง</div>
+<header class="site-header">
+  <div class="hd-main">
+    <button class="hd-burger" id="hdBurger" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="hdNav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="hd-logo" href="menu.html" aria-label="TR · กลับหน้าหลัก">
+      <span class="logo-tile"><img src="images/LOGO.png" alt="TR" onerror="this.style.display='none'"></span>
+      <span class="logo-text"><b>TR Tech Guide</b><small>แนะนำสินค้าไอที</small></span>
+    </a>
+    <form class="hd-search" id="hdSearch" role="search" autocomplete="off">
+      <input type="search" placeholder="ค้นหาหน้าสินค้า เช่น RAM, การ์ดจอ, สมาร์ทโฟน" aria-label="ค้นหาหน้าสินค้า">
+      <button type="submit" aria-label="ค้นหา"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <ul class="sugg" role="listbox"></ul>
+    </form>
+    <div class="hd-actions">
+      <span class="hd-user" id="hdUser"></span>
+      <a class="hd-link" href="menu.html#about">เกี่ยวกับเว็บไซต์</a>
+      <a class="hd-link hd-exit" href="index.html" data-nav>ออกจากเว็บ</a>
+    </div>
+  </div>
+  <nav class="hd-nav" id="hdNav" aria-label="เมนูหลัก">
+    <ul>
+      <li><a class="top" href="menu.html">หน้าหลัก</a></li>
+      <li class="has-dd"><a class="top" href="computer.html" aria-current="page">COMPUTER <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd wide">
+          <a href="ram.html"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="9" rx="1.8"/><path d="M6 8.5v3M10 8.5v3M14 8.5v3M18 8.5v3M5 14.5v3.5M8.5 14.5v3.5M12 14.5v3.5M15.5 14.5v3.5M19 14.5v3.5"/></svg></i><span>RAM<small>หน่วยความจำชั่วคราว</small></span></a>
+          <a href="cpu.html"><i><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></i><span>CPU<small>สมองของคอมพิวเตอร์</small></span></a>
+          <a href="pc-storage.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.2"/><circle cx="16.5" cy="12" r="1.3"/><path d="M6.5 10h5M6.5 14h3"/></svg></i><span>STORAGE<small>ที่เก็บข้อมูล HDD, SSD</small></span></a>
+          <a href="psu.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="3.4"/><path d="M16 9.5h2.5M16 12h2.5M16 14.5h2.5"/></svg></i><span>POWER SUPPLY<small>แหล่งจ่ายไฟ</small></span></a>
+          <a href="mainboard.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6.5" y="6.5" width="5" height="5" rx="1"/><path d="M14.5 7h3M14.5 10h3M6.5 15h11M6.5 18h6"/></svg></i><span>MAINBOARD<small>แผงวงจรหลัก</small></span></a>
+          <a href="gpu.html"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="9" rx="1.8"/><circle cx="8.5" cy="11" r="2.6"/><circle cx="15.5" cy="11" r="2.6"/><path d="M5 15.5v3M9 15.5v3"/></svg></i><span>GPU<small>การ์ดแสดงผล</small></span></a>
+          <a class="all" href="computer.html">ดูหมวด COMPUTER ทั้งหมด →</a>
+        </div></li>
+      <li class="has-dd"><a class="top" href="mobile.html">อุปกรณ์เคลื่อนที่ <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd">
+          <a href="smartphone.html"><i><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><span>สมาร์ทโฟน<small>iPhone, Samsung Galaxy</small></span></a>
+          <a href="tablet.html"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="2.5"/><path d="M11 18h2"/></svg></i><span>แท็บเล็ต<small>iPad, Galaxy Tab</small></span></a>
+          <a href="laptop.html"><i><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.6"/><path d="M2.5 18.5h19l-1.5-3.5H4z"/></svg></i><span>แล็ปท็อป<small>MacBook, Dell, ASUS</small></span></a>
+          <a href="wearables.html"><i><svg viewBox="0 0 24 24"><rect x="7.5" y="7" width="9" height="10" rx="2.5"/><path d="M9.5 7l.7-3.5h3.6l.7 3.5M9.5 17l.7 3.5h3.6l.7-3.5M12 10v2.2l1.4.8"/></svg></i><span>อุปกรณ์สวมใส่<small>Apple Watch, Mi Band</small></span></a>
+          <a class="all" href="mobile.html">ดูอุปกรณ์เคลื่อนที่ทั้งหมด →</a>
+        </div></li>
+      <li class="has-dd"><a class="top" href="storage.html">Storage <svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        <div class="hd-dd">
+          <a href="flashdrive.html"><i><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx=".8"/><rect x="7" y="7.5" width="10" height="14" rx="2.4"/><circle cx="12" cy="17.8" r="1"/></svg></i><span>Flash Drive<small>แฟลชไดรฟ์ USB</small></span></a>
+          <a href="sdcard.html"><i><svg viewBox="0 0 24 24"><path d="M6.5 2.5h8.5l3.5 3.5v14a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 20V3.5a1 1 0 0 1 1-1z"/><path d="M8.5 5.5v3M11 5.5v3M13.5 5.5v3"/></svg></i><span>SD Card<small>การ์ดหน่วยความจำ</small></span></a>
+          <a class="all" href="storage.html">ดู Storage ทั้งหมด →</a>
+        </div></li>
+    </ul>
+  </nav>
+</header>
+<div class="crumbs">
+  <div class="crumbs-in">
+    <nav aria-label="เส้นทางหน้า"><ol>
+        <li><a href="menu.html">หน้าหลัก</a></li>
+        <li aria-current="page">COMPUTER</li>
+    </ol></nav>
+    <a class="btn white" id="back" href="menu.html">← กลับเมนู</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hello">
+        <h1>COMPUTER</h1>
+        <p>แนะนำสินค้าส่วนประกอบหลักของคอมพิวเตอร์ เลือกดูอุปกรณ์ที่สนใจได้เลย</p>
+      </div>
+
+      <!-- ไอคอนลอยในอวกาศ 3 ชิ้น: RAM / CPU / จอคอม (กดแล้วสะดุ้ง) -->
+      <div class="floaters" aria-label="ไอคอนตกแต่ง">
+        <button class="floaty" type="button" aria-label="RAM">
+          <span class="bumper">
+            <svg viewBox="0 0 100 100">
+              <defs><linearGradient id="gRam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8bffb4"/><stop offset="1" stop-color="#1fb85a"/></linearGradient></defs>
+              <path d="M15 73H85" stroke="#ffd34d" stroke-width="10" stroke-dasharray="6 4" fill="none"/>
+              <g stroke="#12163d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="8" y="26" width="84" height="44" rx="8" fill="url(#gRam)"/>
+                <rect x="17" y="36" width="13" height="20" rx="3" fill="#1b2155"/>
+                <rect x="36" y="36" width="13" height="20" rx="3" fill="#1b2155"/>
+                <rect x="55" y="36" width="13" height="20" rx="3" fill="#1b2155"/>
+                <rect x="74" y="36" width="12" height="20" rx="3" fill="#1b2155"/>
+              </g>
+              <path d="M14 32c10-4 40-5 60-3" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </span>
+        </button>
+
+        <button class="floaty" type="button" aria-label="CPU">
+          <span class="bumper">
+            <svg viewBox="0 0 100 100">
+              <defs><linearGradient id="gCpu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd4ff"/><stop offset="1" stop-color="#2a74e6"/></linearGradient></defs>
+              <g stroke="#ffd34d" stroke-width="10" stroke-dasharray="6 4" fill="none">
+                <path d="M27 13H73"/><path d="M27 87H73"/><path d="M13 27V73"/><path d="M87 27V73"/>
+              </g>
+              <g stroke="#12163d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="22" y="22" width="56" height="56" rx="10" fill="url(#gCpu)"/>
+                <rect x="36" y="36" width="28" height="28" rx="6" fill="#dff1ff"/>
+              </g>
+              <path d="M52 40l-8 12h7l-3 9 10-13h-7z" fill="#2a74e6" stroke="#12163d" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M28 34c4-6 14-8 22-8" stroke="#fff" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </span>
+        </button>
+
+        <button class="floaty" type="button" aria-label="จอคอมพิวเตอร์">
+          <span class="bumper">
+            <svg viewBox="0 0 100 100">
+              <defs><linearGradient id="gScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7defff"/><stop offset="1" stop-color="#4a7bff"/></linearGradient></defs>
+              <g stroke="#12163d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="42" y="64" width="16" height="12" fill="#8ea0ff"/>
+                <rect x="28" y="75" width="44" height="9" rx="4" fill="#ffd34d"/>
+                <rect x="9" y="14" width="82" height="54" rx="9" fill="#3b4396"/>
+                <rect x="17" y="22" width="66" height="38" rx="4" fill="url(#gScr)"/>
+              </g>
+              <g stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M40 33L31 41l9 8"/><path d="M60 33l9 8-9 8"/><path d="M54 31l-8 20"/>
+              </g>
+              <path d="M20 26l22-3-14 34h-8z" fill="#fff" fill-opacity=".18"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="cards">
+      <a class="card-wrap ram" href="ram.html" data-nav>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="9" rx="1.8"/><path d="M6 8.5v3M10 8.5v3M14 8.5v3M18 8.5v3M5 14.5v3.5M8.5 14.5v3.5M12 14.5v3.5M15.5 14.5v3.5M19 14.5v3.5"/></svg></div>
+          <div><h2>RAM</h2><p>หน่วยความจำชั่วคราว</p></div>
+        </div>
+      </a>
+
+      <a class="card-wrap cpu" href="cpu.html" data-nav>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></div>
+          <div><h2>CPU</h2><p>สมองของคอมพิวเตอร์</p></div>
+        </div>
+      </a>
+
+      <a class="card-wrap storage" href="pc-storage.html" data-nav>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.2"/><circle cx="16.5" cy="12" r="1.3"/><path d="M6.5 10h5M6.5 14h3"/></svg></div>
+          <div><h2>STORAGE</h2><p>ที่เก็บข้อมูล HDD , SSD</p></div>
+        </div>
+      </a>
+
+      <a class="card-wrap psu" href="psu.html" data-nav>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M12.8 8.5l-3.6 4.2h3.4l-1.4 3.8 4.2-4.8h-3.4z"/></svg></div>
+          <div><h2>POWER SUPPLY</h2><p>หน่วยจ่ายไฟ</p></div>
+        </div>
+      </a>
+
+      <a class="card-wrap mainboard" href="mainboard.html" data-nav>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.2"/><rect x="6" y="6" width="5" height="5" rx=".8"/><path d="M14 6.5h4M14 9.5h4M6 15h12M6 18h8"/></svg></div>
+          <div><h2>MAINBOARD</h2><p>แผงวงจรหลัก</p></div>
+        </div>
+      </a>
+
+      <a class="card-wrap gpu" href="gpu.html" data-nav>
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" style="stroke:url(#gGpu)">
+              <defs><linearGradient id="gGpu" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0"><stop offset="0" stop-color="#ff5a64"/><stop offset=".5" stop-color="#ffbe50"/><stop offset="1" stop-color="#46e678"/></linearGradient></defs>
+              <rect x="2.5" y="6" width="19" height="10.5" rx="2.2" stroke="url(#gGpu)"/>
+              <circle cx="9" cy="11.2" r="3" stroke="url(#gGpu)"/><circle cx="16.2" cy="11.2" r="2" stroke="url(#gGpu)"/>
+              <path d="M5.5 19h13" stroke="url(#gGpu)"/>
+            </svg>
+          </div>
+          <div><h2>GPU</h2><p>การ์ดจอ ประมวลผลภาพ</p></div>
+        </div>
+      </a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="ft-top"><div class="ft-top-in">
+    <p>เว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ<small>รวมอุปกรณ์ไอที พร้อมคำแนะนำการเลือกซื้อให้เหมาะกับการใช้งาน</small></p>
+    <button class="btn light" id="toTop" type="button">↑ กลับขึ้นด้านบน</button>
+  </div></div>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <span class="logo-tile"><img src="images/LOGO.png" alt="TR" onerror="this.style.display='none'"></span>
+      <p>เว็บไซต์โครงงานเพื่อการศึกษา แนะนำว่าสินค้าไอทีแต่ละประเภทคืออะไร ทำหน้าที่อะไร มีตัวอย่างสินค้า และแนวทางการเลือกซื้อ ไม่มีการขายสินค้าจริง</p>
+    </div>
+    <div>
+      <h4>COMPUTER</h4>
+      <ul>
+          <li><a href="ram.html">RAM</a></li>
+          <li><a href="cpu.html">CPU</a></li>
+          <li><a href="pc-storage.html">STORAGE</a></li>
+          <li><a href="psu.html">POWER SUPPLY</a></li>
+          <li><a href="mainboard.html">MAINBOARD</a></li>
+          <li><a href="gpu.html">GPU</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>อุปกรณ์เคลื่อนที่ และ Storage</h4>
+      <ul>
+          <li><a href="smartphone.html">สมาร์ทโฟน</a></li>
+          <li><a href="tablet.html">แท็บเล็ต</a></li>
+          <li><a href="laptop.html">แล็ปท็อป</a></li>
+          <li><a href="wearables.html">อุปกรณ์สวมใส่</a></li>
+          <li><a href="flashdrive.html">Flash Drive</a></li>
+          <li><a href="sdcard.html">SD Card</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ผู้จัดทำโครงงาน</h4>
+      <ul class="ft-team">
+        <li>นายธีรัช พวงดอกไม้</li>
+        <li>นายกฤตมุข น้ำเงิน</li>
+        <li>นายภัทรสกล แสนพรม</li>
+        <li>นายพงศกร ศรีจันทร์แก้ว</li>
+      </ul>
+      <p class="ft-note">ข้อมูลสินค้าใช้เพื่อประกอบการแนะนำเท่านั้น ราคาเป็นราคาอ้างอิงในช่วงที่จัดทำเว็บไซต์</p>
+    </div>
+  </div>
+  <div class="ft-bottom"><div class="ft-bottom-in">
+    <span>© โครงงานเว็บไซต์การแนะนำสินค้าประเภทเทคโนโลยีสารสนเทศ</span>
+    <span>จัดทำเพื่อการศึกษาเท่านั้น</span>
+  </div></div>
+</footer>
+
+<div class="fade" id="fade"></div>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ===== เปลี่ยนหน้าแบบ fade ===== */
+  var fade = document.getElementById("fade");
+  requestAnimationFrame(function () { requestAnimationFrame(function () { fade.classList.add("off"); }); });
+  function go(url) {
+    fade.classList.remove("off");
+    setTimeout(function () { window.location.href = url; }, 450);
+  }
+  document.querySelectorAll("a[data-nav]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      go(a.getAttribute("href"));
+    });
+  });
+
+  /* ===== ปุ่มกลับเมนู: เอฟเฟกต์กดแล้วค่อยย้อนกลับ ===== */
+  var back = document.getElementById("back");
+  back.addEventListener("click", function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    var r = back.getBoundingClientRect();
+    var ring = document.createElement("div");
+    ring.className = "ripple";
+    ring.style.width = ring.style.height = "140px";
+    ring.style.left = (r.left + r.width / 2) + "px";
+    ring.style.top = (r.top + r.height / 2) + "px";
+    document.body.appendChild(ring);
+    back.classList.add("pressed");
+    setTimeout(function () { go("menu.html"); }, 150);
+  });
+
+  /* ===== ไอคอนลอย: กดแล้วสะดุ้งเหมือนโดนกระแทก ===== */
+  document.querySelectorAll(".floaty").forEach(function (btn) {
+    var bumper = btn.querySelector(".bumper");
+    btn.addEventListener("click", function () {
+      bumper.classList.remove("bump");
+      void bumper.offsetWidth;            // รีสตาร์ทแอนิเมชัน
+      bumper.classList.add("bump");
+      var hit = document.createElement("span");
+      hit.className = "hit";
+      btn.appendChild(hit);
+      setTimeout(function () { hit.remove(); }, 500);
+    });
+    bumper.addEventListener("animationend", function () { bumper.classList.remove("bump"); });
+  });
+
+  /* ===== การ์ดเอียง 3D ตามเมาส์ ===== */
+  document.querySelectorAll("[data-tilt]").forEach(function (el) {
+    var card = el.querySelector(".card");
+    el.addEventListener("pointermove", function (e) {
+      if (reduceMotion || e.pointerType === "touch") return;
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty("--ry", (px * 7).toFixed(2) + "deg");
+      card.style.setProperty("--rx", (-py * 7).toFixed(2) + "deg");
+    });
+    el.addEventListener("pointerleave", function () {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
+})();
+</script>
+<script src="js/tr-common.js"></script>
+</body>
+</html>
